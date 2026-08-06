@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 :root {
-  --gold: #C5A059;
+  --gold: #c5a059;
   --gold-light: #d4b87a;
-  --navy: #0B1B3D;
+  --navy: #0b1b3d;
   --navy-mid: #162d5e;
   --charcoal: #333333;
   --charcoal-light: #555555;
-  --off-white: #FAFAF8;
-  --white: #FFFFFF;
-  --border: rgba(197,160,89,0.25);
+  --off-white: #fafaf8;
+  --white: #ffffff;
+  --border: rgba(197, 160, 89, 0.25);
 }
 
 html {
@@ -28,7 +30,7 @@ html {
 }
 
 body {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-weight: 400;
   color: var(--charcoal);
   background: var(--navy);
@@ -43,7 +45,7 @@ body {
 }
 
 .font-cormorant {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
 }
 
 /* ─────────────────────────  NAVBAR  ───────────────────────── */
@@ -65,8 +67,11 @@ body {
      renders below it, so any overflow rule hides the menu entirely. */
   max-width: 100vw;
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgba(197,160,89,0.3);
-  transition: height 0.3s, background 0.3s, box-shadow 0.3s;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+  transition:
+    height 0.3s,
+    background 0.3s,
+    box-shadow 0.3s;
 }
 
 .nav-brand {
@@ -90,30 +95,62 @@ body {
   flex-shrink: 1;
 }
 
-.nav-links li { flex-shrink: 0; }
+.nav-links li {
+  flex-shrink: 0;
+}
 
 /* The bar carries six items on the IT side (four links + CTA + vertical
    switcher). Below ~1150px that no longer fits at full spacing, so tighten
    progressively rather than letting the row wrap or clip. */
 @media (min-width: 901px) and (max-width: 1150px) {
-  .nav-links { gap: 20px; }
-  .nav-link { font-size: 10px; letter-spacing: 1.2px; }
-  .nav-cta { padding: 8px 14px; font-size: 10px; letter-spacing: 1.2px; }
-  .nav-switch { padding: 7px 10px; font-size: 9px; letter-spacing: 1px; }
-  .site-nav { padding: 0 3%; }
+  .nav-links {
+    gap: 20px;
+  }
+  .nav-link {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+  .nav-cta {
+    padding: 8px 14px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+  .nav-switch {
+    padding: 7px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .site-nav {
+    padding: 0 3%;
+  }
 }
 
 @media (min-width: 901px) and (max-width: 1010px) {
   /* Tightest desktop band: the switcher keeps a meaningful word rather than a
      bare arrow, which reads as nothing on its own. */
-  .nav-links { gap: 14px; }
-  .nav-switch { padding: 7px 9px; }
+  .nav-links {
+    gap: 14px;
+  }
+  .nav-switch {
+    padding: 7px 9px;
+  }
   /* A truncated word ("CORPO…") reads worse than an explicit short label, so
      swap the full name for the vertical's short form. */
-  .nav-switch .nav-switch-label { display: none; }
-  .nav-switch .nav-switch-short { display: inline !important; }
-  .nav-link { font-size: 9px; letter-spacing: 1px; }
-  .nav-cta { padding: 8px 11px; font-size: 9px; letter-spacing: 1px; }
+  .nav-switch .nav-switch-label {
+    display: none;
+  }
+  .nav-switch .nav-switch-short {
+    display: inline !important;
+  }
+  .nav-link {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .nav-cta {
+    padding: 8px 11px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
 }
 
 .nav-link {
@@ -124,7 +161,9 @@ body {
   text-decoration: none;
   transition: color 0.2s;
 }
-.nav-link:hover { color: var(--gold) !important; }
+.nav-link:hover {
+  color: var(--gold) !important;
+}
 
 .nav-cta {
   display: inline-block;
@@ -139,13 +178,15 @@ body {
   border-radius: 2px;
   transition: background 0.2s;
 }
-.nav-cta:hover { background: var(--gold-light); }
+.nav-cta:hover {
+  background: var(--gold-light);
+}
 
 /* Vertical switcher — jumps between Corporate Advisory and Information Technology */
 .nav-switch {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(197,160,89,0.4);
+  border: 1px solid rgba(197, 160, 89, 0.4);
   color: var(--gold);
   padding: 7px 14px;
   font-size: 10px;
@@ -155,15 +196,19 @@ body {
   text-decoration: none;
   border-radius: 2px;
   white-space: nowrap;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 .nav-switch:hover {
-  background: rgba(197,160,89,0.12);
+  background: rgba(197, 160, 89, 0.12);
   border-color: var(--gold);
 }
 
 /* Compact label, revealed only in the tight 901–1010px desktop band below */
-.nav-switch .nav-switch-short { display: none; }
+.nav-switch .nav-switch-short {
+  display: none;
+}
 
 /* Hamburger — hidden on desktop */
 .nav-toggle {
@@ -180,15 +225,25 @@ body {
   width: 24px;
   height: 2px;
   background: var(--gold);
-  transition: transform 0.3s, opacity 0.3s;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
 }
-.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-toggle.open span:nth-child(2) { opacity: 0; }
-.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
 
 /* Mobile breakpoint — matches original at 900px */
 @media (max-width: 900px) {
-  .nav-toggle { display: flex; }
+  .nav-toggle {
+    display: flex;
+  }
 
   .nav-links {
     position: fixed;
@@ -202,12 +257,12 @@ body {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: rgba(11,27,61,0.99);
+    background: rgba(11, 27, 61, 0.99);
     border-bottom: 1px solid var(--border);
     padding: 8px 5% 20px;
     transform: translateY(-150%);
     transition: transform 0.35s ease;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
     /* While closed (and mid-slide) the panel must not receive taps. The links
        sweep through the hamburger's position as it animates, and a touch
        device's synthesized click arrives ~300ms after touchstart — landing on
@@ -216,17 +271,23 @@ body {
        links and hide the panel outright. */
     pointer-events: none;
   }
-  .nav-links.open { transform: translateY(0); }
+  .nav-links.open {
+    transform: translateY(0);
+  }
   /* Taps enabled only once the slide has finished, so the panel cannot
      intercept the same tap that opened it. */
-  .nav-links.open.nav-ready { pointer-events: auto; }
+  .nav-links.open.nav-ready {
+    pointer-events: auto;
+  }
 
-  .nav-links li { width: 100%; }
+  .nav-links li {
+    width: 100%;
+  }
 
   .nav-link {
     display: block;
     padding: 14px 0;
-    border-bottom: 1px solid rgba(197,160,89,0.08);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.08);
   }
 
   .nav-cta {
@@ -276,7 +337,7 @@ body {
 }
 
 .section-eyebrow::before {
-  content: '';
+  content: "";
   display: block;
   width: 24px;
   height: 1px;
@@ -284,7 +345,7 @@ body {
 }
 
 .section-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: clamp(32px, 3.5vw, 48px);
   font-weight: 700;
   color: var(--navy);
@@ -314,14 +375,16 @@ body {
   border-radius: 2px;
   border: none;
   cursor: pointer;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   transition: background 0.2s;
 }
-.btn-primary:hover { background: var(--gold-light); }
+.btn-primary:hover {
+  background: var(--gold-light);
+}
 
 .btn-ghost {
   display: inline-block;
-  border: 1px solid rgba(197,160,89,0.5);
+  border: 1px solid rgba(197, 160, 89, 0.5);
   color: var(--gold);
   padding: 14px 32px;
   font-size: 11px;
@@ -332,7 +395,9 @@ body {
   border-radius: 2px;
   transition: all 0.2s;
 }
-.btn-ghost:hover { background: rgba(197,160,89,0.1); }
+.btn-ghost:hover {
+  background: rgba(197, 160, 89, 0.1);
+}
 
 .btn-navy {
   display: inline-block;
@@ -348,7 +413,9 @@ body {
   white-space: nowrap;
   transition: background 0.2s;
 }
-.btn-navy:hover { background: var(--navy-mid); }
+.btn-navy:hover {
+  background: var(--navy-mid);
+}
 
 /* ─────────────────────────  RESPONSIVE GRID HELPERS  ───────────────────────── */
 /* Two-column layouts that collapse to one column under 900px, matching original */
@@ -379,7 +446,7 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
-  background: rgba(197,160,89,0.15);
+  background: rgba(197, 160, 89, 0.15);
 }
 
 /* Industries 6-up grid (2 rows of 3) */
@@ -387,7 +454,7 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
-  background: rgba(11,27,61,0.06);
+  background: rgba(11, 27, 61, 0.06);
 }
 
 /* CTA band inner */
@@ -406,22 +473,39 @@ body {
     grid-template-columns: 1fr;
     gap: 48px;
   }
-  .section { padding: 64px 5%; }
-  .why-grid { grid-template-columns: 1fr 1fr; }
-  .industries-grid { grid-template-columns: repeat(2, 1fr); }
+  .section {
+    padding: 64px 5%;
+  }
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .industries-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
-  .why-grid { grid-template-columns: 1fr; }
-  .industries-grid { grid-template-columns: 1fr; }
-  .cta-inner { flex-direction: column; align-items: flex-start; }
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .industries-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* ─────────────────────────  TICKER  ───────────────────────── */
 
 @keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .ticker-animate {
@@ -434,8 +518,9 @@ body {
 .reveal {
   opacity: 0;
   transform: translateY(34px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -448,36 +533,54 @@ body {
 .reveal-left {
   opacity: 0;
   transform: translateX(-44px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-left.visible {
+  opacity: 1;
+  transform: none;
+}
 
 /* Slide from right */
 .reveal-right {
   opacity: 0;
   transform: translateX(44px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.reveal-right.visible { opacity: 1; transform: none; }
+.reveal-right.visible {
+  opacity: 1;
+  transform: none;
+}
 
 /* Scale-in for cards */
 .reveal-scale {
   opacity: 0;
   transform: translateY(28px) scale(0.96);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.reveal-scale.visible { opacity: 1; transform: none; }
+.reveal-scale.visible {
+  opacity: 1;
+  transform: none;
+}
 
 /* Hero entrance — runs on mount, staggered */
 @keyframes heroIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .hero-in {
   opacity: 0;
@@ -488,13 +591,21 @@ body {
 /* Count-up numbers subtle pulse-in handled via reveal-scale */
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-animate { animation: none; }
-  .reveal, .reveal-left, .reveal-right, .reveal-scale, .hero-in {
+  .ticker-animate {
+    animation: none;
+  }
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .hero-in {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
   }
-  * { transition: none !important; }
+  * {
+    transition: none !important;
+  }
 }
 
 /* ─────────────────────────  VERTICAL CHOOSER  ───────────────────────── */
@@ -516,8 +627,12 @@ body {
 }
 
 @keyframes vcOverlayIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Exit: the whole stage recedes and dissolves once a card is picked */
@@ -527,9 +642,15 @@ body {
 }
 
 @keyframes vcOverlayOut {
-  0%   { opacity: 1; }
-  55%  { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Ambient gold glow — drifts continuously behind the cards */
@@ -540,13 +661,23 @@ body {
   width: 720px;
   height: 720px;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(197,160,89,0.10) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(197, 160, 89, 0.1) 0%,
+    transparent 70%
+  );
   animation: vcGlowDrift 14s ease-in-out infinite alternate;
 }
 
 @keyframes vcGlowDrift {
-  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
-  to   { transform: translate3d(-90px, 70px, 0) scale(1.18); opacity: 1; }
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(-90px, 70px, 0) scale(1.18);
+    opacity: 1;
+  }
 }
 
 .vc-inner {
@@ -559,7 +690,9 @@ body {
   transition: transform 0.72s cubic-bezier(0.65, 0, 0.35, 1);
 }
 /* Stage pushes forward as it dissolves — reads as entering the practice */
-.vc-leaving .vc-inner { transform: scale(1.06); }
+.vc-leaving .vc-inner {
+  transform: scale(1.06);
+}
 
 /* ── Brand lockup ── */
 .vc-brand {
@@ -576,9 +709,17 @@ body {
 }
 
 @keyframes vcMarkIn {
-  0%   { opacity: 0; transform: translateY(10px) rotate(-8deg) scale(0.82); }
-  60%  { opacity: 1; }
-  100% { opacity: 1; transform: none; }
+  0% {
+    opacity: 0;
+    transform: translateY(10px) rotate(-8deg) scale(0.82);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .vc-wordmark {
@@ -591,13 +732,25 @@ body {
 
 /* Letter-spacing settles inward — a small piece of typographic theatre */
 @keyframes vcTrack {
-  from { opacity: 0; letter-spacing: 13px; }
-  to   { opacity: 1; letter-spacing: 3px; }
+  from {
+    opacity: 0;
+    letter-spacing: 13px;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 3px;
+  }
 }
 
 @keyframes vcTrackSm {
-  from { opacity: 0; letter-spacing: 6px; }
-  to   { opacity: 1; letter-spacing: 2px; }
+  from {
+    opacity: 0;
+    letter-spacing: 6px;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 2px;
+  }
 }
 
 .vc-tagline {
@@ -614,14 +767,20 @@ body {
   letter-spacing: 4px;
   font-weight: 600;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255, 255, 255, 0.45);
   margin-bottom: 44px;
   animation: vcRiseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
 }
 
 @keyframes vcRiseIn {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .vc-grid {
@@ -639,8 +798,8 @@ body {
   flex-direction: column;
   align-items: flex-start;
   padding: 38px 34px 30px;
-  background: rgba(255,255,255,0.02);
-  border: 1px solid rgba(197,160,89,0.22);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(197, 160, 89, 0.22);
   border-radius: 4px;
   cursor: pointer;
   font-family: inherit;
@@ -652,28 +811,37 @@ body {
      filling animation outranks :hover in the cascade, which would silently
      kill the lift and dim interactions once the entrance finished. */
   opacity: 1;
-  animation: vcCardIn 1s cubic-bezier(0.16, 1, 0.3, 1) var(--vc-delay, 0ms) backwards;
-  transition: background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.5s ease,
-              filter 0.5s ease;
+  animation: vcCardIn 1s cubic-bezier(0.16, 1, 0.3, 1) var(--vc-delay, 0ms)
+    backwards;
+  transition:
+    background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease,
+    filter 0.5s ease;
 }
 
 /* Cards arrive with a slight 3D tilt, settling flat */
 @keyframes vcCardIn {
-  0%   { opacity: 0; transform: translateY(46px) rotateX(12deg) scale(0.94); }
-  100% { opacity: 1; transform: none; }
+  0% {
+    opacity: 0;
+    transform: translateY(46px) rotateX(12deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .vc-card:hover,
 .vc-card:focus-visible {
-  background: rgba(197,160,89,0.07);
+  background: rgba(197, 160, 89, 0.07);
   border-color: var(--gold);
   transform: translateY(-8px) scale(1.015);
-  box-shadow: 0 26px 60px -18px rgba(0,0,0,0.65),
-              0 0 0 1px rgba(197,160,89,0.28);
+  box-shadow:
+    0 26px 60px -18px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(197, 160, 89, 0.28);
   outline: none;
 }
 
@@ -695,7 +863,7 @@ body {
   background: linear-gradient(
     100deg,
     transparent 0%,
-    rgba(197,160,89,0.13) 50%,
+    rgba(197, 160, 89, 0.13) 50%,
     transparent 100%
   );
   transform: skewX(-18deg);
@@ -707,9 +875,17 @@ body {
 }
 
 @keyframes vcSheen {
-  0%   { left: -60%; opacity: 0; }
-  35%  { opacity: 1; }
-  100% { left: 130%; opacity: 0; }
+  0% {
+    left: -60%;
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
 }
 
 /* ── Card internals ── */
@@ -720,11 +896,13 @@ body {
   width: 52px;
   height: 52px;
   margin-bottom: 22px;
-  border: 1px solid rgba(197,160,89,0.35);
+  border: 1px solid rgba(197, 160, 89, 0.35);
   border-radius: 50%;
   color: var(--gold);
-  transition: background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.45s, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    background 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s,
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .vc-icon svg {
   width: 24px;
@@ -733,11 +911,13 @@ body {
 }
 .vc-card:hover .vc-icon,
 .vc-card:focus-visible .vc-icon {
-  background: rgba(197,160,89,0.14);
+  background: rgba(197, 160, 89, 0.14);
   border-color: var(--gold);
   transform: translateY(-3px);
 }
-.vc-card:hover .vc-icon svg { transform: scale(1.12) rotate(-6deg); }
+.vc-card:hover .vc-icon svg {
+  transform: scale(1.12) rotate(-6deg);
+}
 
 .vc-card-title {
   font-size: 27px;
@@ -745,9 +925,13 @@ body {
   line-height: 1.15;
   color: var(--white);
   margin-bottom: 6px;
-  transition: color 0.35s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    color 0.35s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.vc-card:hover .vc-card-title { transform: translateX(3px); }
+.vc-card:hover .vc-card-title {
+  transform: translateX(3px);
+}
 
 .vc-card-sub {
   font-size: 10px;
@@ -761,11 +945,13 @@ body {
 .vc-card-desc {
   font-size: 13px;
   line-height: 1.8;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255, 255, 255, 0.6);
   margin-bottom: 20px;
   transition: color 0.35s;
 }
-.vc-card:hover .vc-card-desc { color: rgba(255,255,255,0.75); }
+.vc-card:hover .vc-card-desc {
+  color: rgba(255, 255, 255, 0.75);
+}
 
 .vc-tags {
   display: flex;
@@ -781,19 +967,22 @@ body {
   text-transform: uppercase;
   padding: 5px 10px;
   border-radius: 2px;
-  color: rgba(255,255,255,0.65);
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(197,160,89,0.16);
-  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.4s, color 0.4s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(197, 160, 89, 0.16);
+  transition:
+    background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s,
+    color 0.4s,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--vc-tag-delay, 0ms);
 }
 /* Tags light up in sequence, left to right */
 .vc-card:hover .vc-tag,
 .vc-card:focus-visible .vc-tag {
-  background: rgba(197,160,89,0.12);
-  border-color: rgba(197,160,89,0.4);
-  color: rgba(255,255,255,0.9);
+  background: rgba(197, 160, 89, 0.12);
+  border-color: rgba(197, 160, 89, 0.4);
+  color: rgba(255, 255, 255, 0.9);
   transform: translateY(-2px);
 }
 
@@ -811,7 +1000,9 @@ body {
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .vc-card:hover .vc-arrow,
-.vc-card:focus-visible .vc-arrow { transform: translateX(7px); }
+.vc-card:focus-visible .vc-arrow {
+  transform: translateX(7px);
+}
 
 .vc-foot {
   margin-top: 40px;
@@ -819,30 +1010,46 @@ body {
   letter-spacing: 3px;
   font-weight: 500;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255, 255, 255, 0.3);
   animation: vcRiseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 640ms both;
 }
 
 /* ── Selection: chosen card advances, sibling retreats ── */
-.vc-card[data-state='chosen'] {
+.vc-card[data-state="chosen"] {
   animation: vcChosen 0.72s cubic-bezier(0.65, 0, 0.35, 1) both;
   border-color: var(--gold);
   z-index: 2;
 }
 
 @keyframes vcChosen {
-  0%   { transform: none; box-shadow: 0 0 0 0 rgba(197,160,89,0.5); }
-  30%  { transform: scale(0.975); box-shadow: 0 0 0 6px rgba(197,160,89,0.14); }
-  100% { transform: scale(1.9); opacity: 0; box-shadow: 0 0 0 24px rgba(197,160,89,0); }
+  0% {
+    transform: none;
+    box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.5);
+  }
+  30% {
+    transform: scale(0.975);
+    box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.14);
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+    box-shadow: 0 0 0 24px rgba(197, 160, 89, 0);
+  }
 }
 
-.vc-card[data-state='dismissed'] {
+.vc-card[data-state="dismissed"] {
   animation: vcDismissed 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 @keyframes vcDismissed {
-  from { opacity: 1; transform: none; }
-  to   { opacity: 0; transform: translateY(26px) scale(0.9); }
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(26px) scale(0.9);
+  }
 }
 
 /* Supporting copy clears out ahead of the cards */
@@ -853,15 +1060,30 @@ body {
 }
 
 @keyframes vcFadeOut {
-  from { opacity: 1; transform: none; }
-  to   { opacity: 0; transform: translateY(-12px); }
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
 }
 
 @media (max-width: 600px) {
-  .vc-overlay { padding: 32px 5%; align-items: flex-start; }
-  .vc-card { padding: 30px 26px 26px; }
-  .vc-card-title { font-size: 23px; }
-  .vc-prompt { margin-bottom: 32px; }
+  .vc-overlay {
+    padding: 32px 5%;
+    align-items: flex-start;
+  }
+  .vc-card {
+    padding: 30px 26px 26px;
+  }
+  .vc-card-title {
+    font-size: 23px;
+  }
+  .vc-prompt {
+    margin-bottom: 32px;
+  }
 
   /* Scale the glow to the viewport so it stays ambient rather than clipped */
   .vc-glow {
@@ -872,7 +1094,9 @@ body {
   }
 
   /* The brand lockup wraps rather than forcing a 308px minimum line */
-  .vc-brand { gap: 12px; }
+  .vc-brand {
+    gap: 12px;
+  }
   .vc-wordmark {
     font-size: 24px;
     letter-spacing: 2px;
@@ -880,18 +1104,34 @@ body {
        mid-animation and momentarily reintroduce the horizontal scroll. */
     animation-name: vcTrackSm;
   }
-  .vc-tagline { font-size: 9px; letter-spacing: 2px; }
-  .vc-brand svg { width: 42px; height: 52px; }
+  .vc-tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+  .vc-brand svg {
+    width: 42px;
+    height: 52px;
+  }
   /* Scaling a full-bleed card off-screen is jarring on small viewports */
-  .vc-card[data-state='chosen'] {
+  .vc-card[data-state="chosen"] {
     animation-name: vcChosenSm;
   }
 }
 
 @keyframes vcChosenSm {
-  0%   { transform: none; box-shadow: 0 0 0 0 rgba(197,160,89,0.5); }
-  30%  { transform: scale(0.97); box-shadow: 0 0 0 5px rgba(197,160,89,0.14); }
-  100% { transform: scale(1.35); opacity: 0; box-shadow: 0 0 0 18px rgba(197,160,89,0); }
+  0% {
+    transform: none;
+    box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.5);
+  }
+  30% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 5px rgba(197, 160, 89, 0.14);
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+    box-shadow: 0 0 0 18px rgba(197, 160, 89, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -904,8 +1144,8 @@ body {
   .vc-prompt,
   .vc-card,
   .vc-foot,
-  .vc-card[data-state='chosen'],
-  .vc-card[data-state='dismissed'],
+  .vc-card[data-state="chosen"],
+  .vc-card[data-state="dismissed"],
   .vc-leaving .vc-brand,
   .vc-leaving .vc-prompt,
   .vc-leaving .vc-foot {
@@ -913,9 +1153,18 @@ body {
     opacity: 1;
     transform: none !important;
   }
-  .vc-overlay.vc-leaving { opacity: 0; }
-  .vc-card[data-state='chosen'],
-  .vc-card[data-state='dismissed'] { opacity: 0; }
-  .vc-sheen { display: none; }
-  .vc-card[data-dimmed] { opacity: 1; filter: none; }
+  .vc-overlay.vc-leaving {
+    opacity: 0;
+  }
+  .vc-card[data-state="chosen"],
+  .vc-card[data-state="dismissed"] {
+    opacity: 0;
+  }
+  .vc-sheen {
+    display: none;
+  }
+  .vc-card[data-dimmed] {
+    opacity: 1;
+    filter: none;
+  }
 }

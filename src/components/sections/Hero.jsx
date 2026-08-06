@@ -68,15 +68,17 @@ const Hero = () => {
             className="hero-in font-cormorant"
             style={{
               "--hero-delay": "120ms",
-              fontSize: "clamp(42px, 5vw, 68px)",
+              /* Sized against viewport width so the full line fits on one row
+                 at any width rather than wrapping. */
+              fontSize: "clamp(26px, 6.1vw, 68px)",
               fontWeight: 700,
               lineHeight: 1.1,
               color: "var(--white)",
               marginBottom: "20px",
+              whiteSpace: "nowrap",
             }}
           >
-            Envision. Execute.
-            <br />
+            Envision. Execute.{" "}
             <em style={{ fontStyle: "italic", color: "var(--gold)" }}>
               Excel.
             </em>
@@ -165,7 +167,7 @@ const Hero = () => {
                   fontSize: "10px",
                   letterSpacing: "2px",
                   fontWeight: 500,
-                  color: "rgba(255,255,255,0.5)",
+                  color: "#ffffff",
                   marginTop: "6px",
                 }}
               >

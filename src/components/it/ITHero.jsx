@@ -37,19 +37,13 @@ const ITHero = () => {
       <div className="mx-auto w-full grid-2col relative z-10" style={{ maxWidth: '1200px' }}>
         {/* ── Left column ── */}
         <div className="hero-left">
-          <div
-            className="hero-in flex items-center gap-3 uppercase"
-            style={{ '--hero-delay': '0ms', fontSize: '10px', letterSpacing: '4px', fontWeight: 600, color: 'var(--gold)', marginBottom: '20px' }}
-          >
-            <span className="block" style={{ width: '32px', height: '1px', background: 'var(--gold)' }} />
-            {IT_HERO.eyebrow}
-          </div>
-
           <h1
             className="hero-in font-cormorant"
-            style={{ '--hero-delay': '120ms', fontSize: 'clamp(42px, 5vw, 68px)', fontWeight: 700, lineHeight: 1.1, color: 'var(--white)', marginBottom: '20px' }}
+            /* fontSize is sized against viewport width so the full tagline fits
+               on one row at any width rather than wrapping. */
+            style={{ '--hero-delay': '120ms', fontSize: 'clamp(26px, 6.1vw, 68px)', fontWeight: 700, lineHeight: 1.1, color: 'var(--white)', marginBottom: '20px', whiteSpace: 'nowrap' }}
           >
-            Envision. Execute.<br />
+            Envision. Execute.{' '}
             <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>Excel.</em>
           </h1>
 
@@ -93,7 +87,7 @@ const ITHero = () => {
               <div className="font-cormorant" style={{ fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 700, color: 'var(--gold)', lineHeight: 1.05 }}>
                 {stat.number}
               </div>
-              <div className="uppercase" style={{ fontSize: '10px', letterSpacing: '2px', fontWeight: 500, color: 'rgba(255,255,255,0.5)', marginTop: '6px' }}>
+              <div className="uppercase" style={{ fontSize: '10px', letterSpacing: '2px', fontWeight: 500, color: '#ffffff', marginTop: '6px' }}>
                 {stat.label}
               </div>
             </div>

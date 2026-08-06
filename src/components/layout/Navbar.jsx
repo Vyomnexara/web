@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { NAV_LINKS } from '../../constants'
 import { IT_NAV_LINKS } from '../../constants/it'
-import { useIsIT } from '../../context/VerticalContext'
+import { useIsIT, useChooser } from '../../context/VerticalContext'
 
 const LogoV = () => (
   <svg style={{ width: '36px', height: '44px', flexShrink: 0 }} viewBox="0 0 88 108" xmlns="http://www.w3.org/2000/svg">
@@ -19,6 +19,7 @@ const Navbar = () => {
   const [menuReady, setMenuReady] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const { pathname } = useLocation()
+  const { openChooser } = useChooser()
   const isIT = useIsIT()
   const home = isIT ? '/it' : '/'
   const links = isIT ? IT_NAV_LINKS : NAV_LINKS
@@ -79,8 +80,20 @@ const Navbar = () => {
         boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.25)' : 'none',
       }}
     >
-      {/* Brand */}
-      <Link to={home} className="nav-brand" onClick={close}>
+      {/* Brand — opens the vertical chooser. Kept as a Link so middle-click and
+          "open in new tab" still reach the vertical's home page; only the plain
+          left-click is intercepted. */}
+      <Link
+        to={home}
+        className="nav-brand"
+        aria-haspopup="dialog"
+        onClick={e => {
+          close()
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+          e.preventDefault()
+          openChooser()
+        }}
+      >
         <LogoV />
         <div className="flex flex-col" style={{ lineHeight: 1.1 }}>
           <span className="font-cormorant" style={{ fontSize: '20px', fontWeight: 700, letterSpacing: '2px', color: 'var(--white)' }}>

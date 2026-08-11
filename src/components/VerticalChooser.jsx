@@ -2,10 +2,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useChooser } from "../context/VerticalContext";
 
+/* Public assets must be resolved against the Vite base — the site is served
+   from a repo subpath on GitHub Pages, so a bare "/…" 404s in production. */
+const asset = (file) => `${import.meta.env.BASE_URL}${file}`;
+
 const VERTICALS = [
   {
     key: "advisory",
-    image: "/corporate_background.png",
+    image: "corporate_background.png",
     path: "/",
     label: "Corporate Advisory",
     lede: "Company secretarial, corporate legal, compliance and governance, banking and finance advisory, and cross-border regulatory support.",
@@ -18,7 +22,7 @@ const VERTICALS = [
   },
   {
     key: "it",
-    image: "/tech_background.png",
+    image: "tech_background.png",
     path: "/it",
     label: "Information Technology",
     lede: "Custom software, web and mobile applications, databases and cloud, dashboards and data, process automation and IT consulting.",
@@ -117,7 +121,7 @@ const VerticalChooser = () => {
       <header className="vc-head">
         <img
           className="vc-logo"
-          src="/vyomnexara_inverse.png"
+          src={asset("vyomnexara_inverse.png")}
           alt="Vyomnexara"
         />
         <span className="vc-head-right">
@@ -162,7 +166,7 @@ const VerticalChooser = () => {
             disabled={leaving}
           >
             <span className="vc-plate" aria-hidden="true">
-              <img src={v.image} alt="" className="vc-plate-img" />
+              <img src={asset(v.image)} alt="" className="vc-plate-img" />
             </span>
             <span className="vc-veil" aria-hidden="true" />
 

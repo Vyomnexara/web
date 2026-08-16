@@ -22,6 +22,10 @@
 
 html {
   scroll-behavior: smooth;
+  /* The canvas takes its colour from html, not body. Without this the browser
+     paints its default white until the stylesheet lands, which reads as a
+     flash on every reload. */
+  background: var(--navy);
   /* Mobile browsers otherwise inflate small text independently of the
      stylesheet, which breaks tightly-set uppercase labels. */
   -webkit-text-size-adjust: 100%;

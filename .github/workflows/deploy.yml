@@ -30,6 +30,8 @@ jobs:
       # Base path = repo name, so assets resolve under https://vyomnexara.github.io/web/
       # If you later add a custom domain, change this to --base=/
       - run: npm run build -- --base=/${{ github.event.repository.name }}/
+        env:
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
 
       # SPA fallback: GitHub Pages serves 404.html for unknown paths (e.g. /services on refresh)
       - run: cp dist/index.html dist/404.html

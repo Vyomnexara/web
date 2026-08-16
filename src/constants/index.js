@@ -124,3 +124,25 @@ export const METHODOLOGY = [
   { num: '05', title: 'Monitor', desc: 'We track calendars, covenants and events so nothing is missed.' },
   { num: '06', title: 'Review', desc: 'We review, report and refine, keeping governance current as the business evolves.' },
 ]
+
+export const ADVISORY_SERVICE_OPTIONS = [
+  'Start-Ups & MSME',
+  'Corporate Secretarial Services',
+  'Corporate Legal Advisory',
+  'Governance, Compliance & Risk',
+  'Banking & Finance Advisory',
+  'Cross Border — FEMA & RBI',
+  'Due Diligence, Transactions & M&A',
+  'Financial Support Services',
+  'Other',
+]
+
+export const IT_SERVICE_OPTIONS = [
+  'Software Development',
+  'Application Development',
+  'Website Creation',
+  'Database and Cloud',
+  'Dashboards and Data',
+  'Process Improvement',
+  'Other',
+]

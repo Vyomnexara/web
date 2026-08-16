@@ -8,6 +8,7 @@ import ITTechStack from '../../components/it/ITTechStack'
 import ITIndustries from '../../components/it/ITIndustries'
 import ITMethodology from '../../components/it/ITMethodology'
 import ITCTABand from '../../components/it/ITCTABand'
+import BookConsultation from '../../components/sections/BookConsultation'
 import Contact from '../../components/sections/Contact'
 
 const ITHome = () => {
@@ -23,6 +24,7 @@ const ITHome = () => {
       <ITIndustries />
       <ITMethodology />
       <ITCTABand />
+      <BookConsultation />
       <Contact />
     </main>
   )

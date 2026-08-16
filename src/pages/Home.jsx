@@ -8,6 +8,7 @@ import Credentials from '../components/sections/Credentials'
 import Industries from '../components/sections/Industries'
 import Methodology from '../components/sections/Methodology'
 import CTABand from '../components/sections/CTABand'
+import BookConsultation from '../components/sections/BookConsultation'
 import Contact from '../components/sections/Contact'
 
 const Home = () => {
@@ -23,6 +24,7 @@ const Home = () => {
       <Industries />
       <Methodology />
       <CTABand />
+      <BookConsultation />
       <Contact />
     </main>
   )

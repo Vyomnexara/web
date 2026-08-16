@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import Services from "./pages/Services";
 import ITHome from "./pages/it/ITHome";
 import ITServicesPage from "./pages/it/ITServicesPage";
+import CancelConsultation from "./pages/CancelConsultation";
 
 /* Scrolls to the hash target on navigation (e.g. /#contact, /it/services#database-cloud),
    or to the top when there is no hash. */
@@ -42,6 +43,9 @@ function App() {
             {/* Information Technology — Vyomnexara Information Technology */}
             <Route path="/it" element={<ITHome />} />
             <Route path="/it/services" element={<ITServicesPage />} />
+
+            {/* Linked from the confirmation email */}
+            <Route path="/consultation/cancel" element={<CancelConsultation />} />
           </Routes>
         </Layout>
       </VerticalProvider>

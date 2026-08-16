@@ -1,8 +1,14 @@
-import { useState } from 'react'
-import { COMPANY } from '../../constants'
-import { useIsIT } from '../../context/VerticalContext'
+import {
+  ADVISORY_SERVICE_OPTIONS,
+  COMPANY,
+  IT_SERVICE_OPTIONS,
+} from '../../constants'
+import { useIsIT, useVertical } from '../../context/VerticalContext'
+import { useContactForm } from '../../hooks/useContactForm'
+import { HONEYPOT_FIELD } from '../../lib/api/contact'
 import SectionHeader from '../ui/SectionHeader'
 import Reveal from '../ui/Reveal'
+import MultiSelect from '../ui/MultiSelect'
 
 const linkStyle = { color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }
 
@@ -49,7 +55,7 @@ const FIELDS = [
   { id: 'name', label: 'Your Name', type: 'text', placeholder: 'Full name' },
   { id: 'company', label: 'Company / Organisation', type: 'text', placeholder: 'Company name' },
   { id: 'email', label: 'Email Address', type: 'email', placeholder: 'your@email.com' },
-  { id: 'service', label: 'Service Required', type: 'text', placeholder: 'e.g. Secretarial retainer, FEMA advisory...' },
+  { id: 'phone', label: 'Phone (optional)', type: 'tel', placeholder: '+91 98765 43210' },
 ]
 
 const inputBase = {
@@ -67,46 +73,72 @@ const inputBase = {
 
 const labelStyle = { fontSize: '10px', letterSpacing: '2px', fontWeight: 600, color: 'var(--gold)', textTransform: 'uppercase' }
 
+const errorTextStyle = { fontSize: '12px', color: '#e89a9a' }
+
+const AUTOCOMPLETE = {
+  name: 'name',
+  company: 'organization',
+  email: 'email',
+  phone: 'tel',
+}
+
+const VERTICAL_OPTIONS = [
+  { key: 'advisory', label: 'Corporate Advisory' },
+  { key: 'it', label: 'Information Technology' },
+]
+
+const switchTrackStyle = {
+  display: 'grid',
+  gridTemplateColumns: '1fr 1fr',
+  gap: '4px',
+  padding: '4px',
+  background: 'rgba(255,255,255,0.05)',
+  border: '1px solid rgba(197,160,89,0.25)',
+  borderRadius: '2px',
+}
+
+const switchOptionStyle = active => ({
+  padding: '10px 12px',
+  fontFamily: "'Montserrat', sans-serif",
+  fontSize: '11px',
+  fontWeight: 600,
+  letterSpacing: '1.5px',
+  textTransform: 'uppercase',
+  borderRadius: '2px',
+  border: '1px solid transparent',
+  cursor: 'pointer',
+  transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+  background: active ? 'var(--gold)' : 'transparent',
+  color: active ? 'var(--navy)' : 'rgba(255,255,255,0.6)',
+})
+
+const honeypotStyle = {
+  position: 'absolute',
+  left: '-9999px',
+  width: '1px',
+  height: '1px',
+  overflow: 'hidden',
+}
+
 const Contact = () => {
   const isIT = useIsIT()
-  const [form, setForm] = useState({ name: '', company: '', email: '', service: '', message: '' })
-  const [errors, setErrors] = useState({})
-  const [feedback, setFeedback] = useState(null)
+  const vertical = useVertical()
+  const {
+    form,
+    errors,
+    feedback,
+    vertical: selectedVertical,
+    chooseVertical,
+    setField,
+    setServices,
+    submit,
+    isSubmitting,
+  } = useContactForm(vertical)
 
-  const set = field => e => setForm(f => ({ ...f, [field]: e.target.value }))
-  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+  const serviceOptions =
+    selectedVertical === 'it' ? IT_SERVICE_OPTIONS : ADVISORY_SERVICE_OPTIONS
 
   const borderFor = field => (errors[field] ? 'rgba(220,90,90,0.6)' : 'rgba(197,160,89,0.25)')
-
-  const handleSubmit = () => {
-    const errs = {}
-    if (form.name.trim().length < 2) errs.name = true
-    if (!isEmail(form.email.trim())) errs.email = true
-    if (form.message.trim().length < 5) errs.message = true
-    setErrors(errs)
-
-    if (Object.keys(errs).length) {
-      setFeedback({ type: 'error', text: 'Please enter your name, a valid email, and a short message before sending.' })
-      return
-    }
-
-    const subject = `Website Enquiry from ${form.name}${form.company ? ` (${form.company})` : ''}`
-    const body = [
-      `Name: ${form.name}`,
-      `Company: ${form.company || 'N/A'}`,
-      `Email: ${form.email}`,
-      `Service Required: ${form.service || 'N/A'}`,
-      '',
-      'Message:',
-      form.message,
-    ].join('\n')
-
-    window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setFeedback({
-      type: 'success',
-      text: `Thank you, ${form.name}. Your email client is opening with the enquiry ready to send. If it does not, write to us directly at ${COMPANY.email}.`,
-    })
-  }
 
   return (
     <section id="contact" className="section" style={{ background: 'var(--navy)' }}>
@@ -124,60 +156,135 @@ const Contact = () => {
 
         <div className="grid-2col-start" style={{ marginTop: '56px' }}>
           {/* Form */}
-          <Reveal variant="left" className="flex flex-col" style={{ gap: '16px' }}>
-            {FIELDS.map(({ id, label, type, placeholder }) => (
-              <div key={id} className="flex flex-col" style={{ gap: '6px' }}>
-                <label style={labelStyle}>{label}</label>
-                <input
-                  type={type}
-                  placeholder={
-                    id === 'service' && isIT
-                      ? 'e.g. Web application, cloud migration, dashboards...'
-                      : placeholder
-                  }
-                  value={form[id]}
-                  onChange={set(id)}
-                  style={{ ...inputBase, borderColor: borderFor(id) }}
-                  onFocus={e => (e.target.style.borderColor = 'var(--gold)')}
-                  onBlur={e => (e.target.style.borderColor = borderFor(id))}
+          <Reveal variant="left">
+            <form onSubmit={submit} noValidate className="flex flex-col" style={{ gap: '16px' }}>
+              <fieldset className="flex flex-col" style={{ gap: '6px', border: 0, padding: 0, margin: 0 }}>
+                <legend style={{ ...labelStyle, padding: 0, marginBottom: '6px' }}>
+                  Enquiry For
+                </legend>
+                <div style={switchTrackStyle} role="radiogroup" aria-label="Enquiry for">
+                  {VERTICAL_OPTIONS.map(({ key, label }) => (
+                    <button
+                      key={key}
+                      type="button"
+                      role="radio"
+                      aria-checked={selectedVertical === key}
+                      onClick={() => chooseVertical(key)}
+                      disabled={isSubmitting}
+                      style={switchOptionStyle(selectedVertical === key)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              {FIELDS.map(({ id, label, type, placeholder }) => (
+                <div key={id} className="flex flex-col" style={{ gap: '6px' }}>
+                  <label style={labelStyle} htmlFor={`contact-${id}`}>{label}</label>
+                  <input
+                    id={`contact-${id}`}
+                    name={id}
+                    type={type}
+                    autoComplete={AUTOCOMPLETE[id]}
+                    placeholder={placeholder}
+                    value={form[id]}
+                    onChange={setField(id)}
+                    disabled={isSubmitting}
+                    aria-invalid={Boolean(errors[id])}
+                    aria-describedby={errors[id] ? `contact-${id}-error` : undefined}
+                    style={{ ...inputBase, borderColor: borderFor(id) }}
+                    onFocus={e => (e.target.style.borderColor = 'var(--gold)')}
+                    onBlur={e => (e.target.style.borderColor = borderFor(id))}
+                  />
+                  {errors[id] && (
+                    <span id={`contact-${id}-error`} style={errorTextStyle}>{errors[id]}</span>
+                  )}
+                </div>
+              ))}
+
+              <div className="flex flex-col" style={{ gap: '6px' }}>
+                <span style={labelStyle}>Services Required</span>
+                <MultiSelect
+                  options={serviceOptions}
+                  value={form.services}
+                  onChange={setServices}
+                  disabled={isSubmitting}
+                  placeholder="Select one or more services…"
                 />
               </div>
-            ))}
 
-            <div className="flex flex-col" style={{ gap: '6px' }}>
-              <label style={labelStyle}>Message</label>
-              <textarea
-                placeholder="Brief description of your requirement..."
-                value={form.message}
-                onChange={set('message')}
-                style={{ ...inputBase, minHeight: '120px', resize: 'vertical', borderColor: borderFor('message') }}
-                onFocus={e => (e.target.style.borderColor = 'var(--gold)')}
-                onBlur={e => (e.target.style.borderColor = borderFor('message'))}
-              />
-            </div>
-
-            <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={handleSubmit}>
-              Send Enquiry
-            </button>
-
-            {feedback && (
-              <div
-                role="status"
-                aria-live="polite"
-                style={{
-                  padding: '14px 18px',
-                  borderRadius: '2px',
-                  fontSize: '13px',
-                  lineHeight: 1.5,
-                  marginTop: '4px',
-                  ...(feedback.type === 'success'
-                    ? { background: 'rgba(197,160,89,0.12)', border: '1px solid var(--gold)', color: 'var(--gold-light)' }
-                    : { background: 'rgba(220,90,90,0.1)', border: '1px solid rgba(220,90,90,0.5)', color: '#e89a9a' }),
-                }}
-              >
-                {feedback.text}
+              <div className="flex flex-col" style={{ gap: '6px' }}>
+                <label style={labelStyle} htmlFor="contact-message">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  placeholder="Brief description of your requirement..."
+                  value={form.message}
+                  onChange={setField('message')}
+                  disabled={isSubmitting}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  style={{ ...inputBase, minHeight: '120px', resize: 'vertical', borderColor: borderFor('message') }}
+                  onFocus={e => (e.target.style.borderColor = 'var(--gold)')}
+                  onBlur={e => (e.target.style.borderColor = borderFor('message'))}
+                />
+                {errors.message && (
+                  <span id="contact-message-error" style={errorTextStyle}>{errors.message}</span>
+                )}
               </div>
-            )}
+
+              <div aria-hidden="true" style={honeypotStyle}>
+                <label htmlFor="contact-website">Do not fill this in</label>
+                <input
+                  id="contact-website"
+                  name={HONEYPOT_FIELD}
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form[HONEYPOT_FIELD]}
+                  onChange={setField(HONEYPOT_FIELD)}
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="btn-primary"
+                style={{ width: '100%', opacity: isSubmitting ? 0.65 : 1 }}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Sending…' : 'Send Enquiry'}
+              </button>
+
+              {feedback && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  style={{
+                    padding: '14px 18px',
+                    borderRadius: '2px',
+                    fontSize: '13px',
+                    lineHeight: 1.5,
+                    marginTop: '4px',
+                    ...(feedback.type === 'success'
+                      ? { background: 'rgba(197,160,89,0.12)', border: '1px solid var(--gold)', color: 'var(--gold-light)' }
+                      : { background: 'rgba(220,90,90,0.1)', border: '1px solid rgba(220,90,90,0.5)', color: '#e89a9a' }),
+                  }}
+                >
+                  {feedback.text}
+                  {feedback.type === 'error' && feedback.retryable && (
+                    <>
+                      {' '}
+                      Or email us directly at{' '}
+                      <a href={`mailto:${COMPANY.email}`} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                        {COMPANY.email}
+                      </a>
+                      .
+                    </>
+                  )}
+                </div>
+              )}
+            </form>
           </Reveal>
 
           {/* Details */}

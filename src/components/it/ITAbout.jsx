@@ -1,4 +1,4 @@
-import { IT_ABOUT_PARAGRAPHS, IT_VISION_MISSION, IT_HERO, IT_VALUES, IT_WHY_CARDS } from '../../constants/it'
+import { IT_ABOUT_PARAGRAPHS, IT_VISION_MISSION, IT_VALUES, IT_WHY_CARDS } from '../../constants/it'
 import Tabs from '../ui/Tabs'
 import Reveal from '../ui/Reveal'
 import ValuesGrid from '../ui/ValuesGrid'
@@ -6,33 +6,13 @@ import VisionMissionGrid from '../ui/VisionMissionGrid'
 import NumeralGrid from '../ui/NumeralGrid'
 
 const AboutUs = () => (
-  <div className="grid-2col-start">
-    <Reveal variant="left">
-      {IT_ABOUT_PARAGRAPHS.map((para, i) => (
-        <p key={i} style={{ fontSize: '15px', lineHeight: 1.9, color: 'var(--charcoal)', marginBottom: '20px' }}>
-          {para}
-        </p>
-      ))}
-    </Reveal>
-
-    {/* Capability pillars */}
-    <Reveal
-      variant="right"
-      style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', alignContent: 'start' }}
-    >
-      {IT_HERO.stats.map(pillar => (
-        <div
-          key={pillar.number}
-          style={{ background: 'var(--navy)', border: '1px solid var(--border)', borderRadius: '4px', padding: '28px 24px' }}
-        >
-          <div className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: 'var(--gold)', marginBottom: '8px' }}>
-            {pillar.number}
-          </div>
-          <p style={{ fontSize: '12px', lineHeight: 1.7, color: 'var(--white)' }}>{pillar.label}</p>
-        </div>
-      ))}
-    </Reveal>
-  </div>
+  <Reveal variant="left">
+    {IT_ABOUT_PARAGRAPHS.map((para, i) => (
+      <p key={i} style={{ fontSize: '15px', lineHeight: 1.9, color: 'var(--charcoal)', marginBottom: '20px' }}>
+        {para}
+      </p>
+    ))}
+  </Reveal>
 )
 
 const VisionMission = () => <VisionMissionGrid items={IT_VISION_MISSION} />

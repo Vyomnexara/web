@@ -7,25 +7,29 @@ import Reveal from './Reveal'
 const SectionHeader = ({ eyebrow, title, subtitle, light = false, titleStyle = {} }) => {
   return (
     <>
-      <Reveal variant="up" className="section-eyebrow">
-        {eyebrow}
-      </Reveal>
-      <Reveal
-        variant="up"
-        delay={80}
-        as="h2"
-        className="section-title"
-        style={{ color: light ? 'var(--white)' : 'var(--navy)', ...titleStyle }}
-      >
-        {title}
-      </Reveal>
+      {eyebrow && (
+        <Reveal variant="up" className="section-eyebrow">
+          {eyebrow}
+        </Reveal>
+      )}
+      {title && (
+        <Reveal
+          variant="up"
+          delay={80}
+          as="h2"
+          className="section-title"
+          style={{ color: light ? 'var(--white)' : 'var(--navy)', ...titleStyle }}
+        >
+          {title}
+        </Reveal>
+      )}
       {subtitle && (
         <Reveal
           variant="up"
           delay={160}
           as="p"
           className="section-subtitle"
-          style={light ? { color: 'rgba(255,255,255,0.55)' } : {}}
+          style={light ? { color: 'var(--white)' } : {}}
         >
           {subtitle}
         </Reveal>

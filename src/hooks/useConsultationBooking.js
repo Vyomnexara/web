@@ -16,7 +16,7 @@ const EMPTY = {
   [HONEYPOT_FIELD]: '',
 }
 
-const DAYS = 21
+const DAYS = 30
 
 const isEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 
@@ -28,6 +28,7 @@ function validate(form, slot) {
   if (phone && !/^[+()\-.\s\d]{6,32}$/.test(phone)) {
     errors.phone = 'Enter a valid phone number'
   }
+  if (form.topic.trim().length < 2) errors.topic = 'Tell us what you would like to discuss'
   if (!slot) errors.slot = 'Choose a time that suits you'
   return errors
 }
@@ -44,6 +45,7 @@ function todayInIST() {
 
 export function useConsultationBooking(vertical = 'advisory') {
   const [days, setDays] = useState([])
+  const [from, setFrom] = useState(() => todayInIST())
   const [timezone, setTimezone] = useState('Asia/Kolkata')
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(null)
@@ -74,9 +76,11 @@ export function useConsultationBooking(vertical = 'advisory') {
       // A different calendar invalidates any held slot.
       setSlot(null)
       setSelectedDate(null)
+      const start = todayInIST()
+      setFrom(start)
       try {
         const data = await fetchAvailability(
-          { from: todayInIST(), days: DAYS, vertical },
+          { from: start, days: DAYS, vertical },
           { signal },
         )
         if (signal?.aborted) return
@@ -177,6 +181,8 @@ export function useConsultationBooking(vertical = 'advisory') {
   const openDays = days.filter(day => day.slots.some(s => s.available))
 
   return {
+    from,
+    windowDays: DAYS,
     days,
     openDays,
     timezone,

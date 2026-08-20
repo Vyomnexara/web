@@ -23,7 +23,7 @@ export function bookConsultation(form, { signal } = {}) {
       email: form.email.trim(),
       phone: form.phone?.trim() || undefined,
       company: form.company?.trim() || undefined,
-      topic: form.topic?.trim() || undefined,
+      topic: form.topic?.trim() ?? '',
       notes: form.notes?.trim() || undefined,
       vertical: form.vertical === 'it' ? 'it' : 'advisory',
       startsAt: form.startsAt,

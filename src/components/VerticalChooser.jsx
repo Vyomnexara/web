@@ -166,7 +166,10 @@ const VerticalChooser = () => {
             disabled={leaving}
           >
             <span className="vc-plate" aria-hidden="true">
-              <img src={asset(v.image)} alt="" className="vc-plate-img" />
+              <picture>
+                <source srcSet={asset(v.image.replace(/\.png$/, ".webp"))} type="image/webp" />
+                <img src={asset(v.image)} alt="" className="vc-plate-img" />
+              </picture>
             </span>
             <span className="vc-veil" aria-hidden="true" />
 
@@ -199,7 +202,7 @@ const VerticalChooser = () => {
       <div className="vc-foot">
         <span className="vc-place">Bengaluru, India</span>
         <span className="vc-place">
-          &copy; 2026 Vyomnexara Consulting LLP. All rights reserved.
+          &copy; 2026 Vyomnexara Consulting LLP &middot; LLPIN ADB-4169. All rights reserved.
         </span>
       </div>
     </div>

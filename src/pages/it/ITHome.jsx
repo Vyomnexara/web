@@ -1,31 +1,18 @@
-import ITHero from '../../components/it/ITHero'
-import ITTicker from '../../components/it/ITTicker'
-import ITAbout from '../../components/it/ITAbout'
-import ITServices from '../../components/it/ITServices'
-import ITWhyUs from '../../components/it/ITWhyUs'
-import ITValues from '../../components/it/ITValues'
-import ITTechStack from '../../components/it/ITTechStack'
-import ITIndustries from '../../components/it/ITIndustries'
-import ITMethodology from '../../components/it/ITMethodology'
-import ITCTABand from '../../components/it/ITCTABand'
-import BookConsultation from '../../components/sections/BookConsultation'
-import Contact from '../../components/sections/Contact'
+import ITHero, { KEYWORDS } from '../../components/it/ITHero'
+import Ticker from '../../components/ui/Ticker'
+import CTABand from '../../components/ui/CTABand'
+import { IT_TICKER_ITEMS } from '../../constants/it'
+
+/* The rail carries the service lines plus every hero keyword — on mobile the
+   keyword cloud is hidden, so the rail is where those terms live. */
+const RAIL_ITEMS = [...new Set([...IT_TICKER_ITEMS, ...KEYWORDS.map(k => k.text)])]
 
 const ITHome = () => {
   return (
     <main>
+      <Ticker items={RAIL_ITEMS} />
       <ITHero />
-      <ITTicker />
-      <ITAbout />
-      <ITServices />
-      <ITWhyUs />
-      <ITValues />
-      <ITTechStack />
-      <ITIndustries />
-      <ITMethodology />
-      <ITCTABand />
-      <BookConsultation />
-      <Contact />
+      <CTABand />
     </main>
   )
 }

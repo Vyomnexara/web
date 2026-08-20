@@ -1,31 +1,16 @@
-import Hero from '../components/sections/Hero'
-import Ticker from '../components/sections/Ticker'
-import About from '../components/sections/About'
-import Services from '../components/sections/Services'
-import WhyUs from '../components/sections/WhyUs'
-import Values from '../components/sections/Values'
-import Credentials from '../components/sections/Credentials'
-import Industries from '../components/sections/Industries'
-import Methodology from '../components/sections/Methodology'
-import CTABand from '../components/sections/CTABand'
-import BookConsultation from '../components/sections/BookConsultation'
-import Contact from '../components/sections/Contact'
+import Hero, { KEYWORDS } from '../components/sections/Hero'
+import Ticker from '../components/ui/Ticker'
+import CTABand from '../components/ui/CTABand'
+
+/* The rail runs the same 33 words as the hero cloud, in the same order. */
+const RAIL_ITEMS = KEYWORDS.map(k => k.text)
 
 const Home = () => {
   return (
     <main>
+      <Ticker items={RAIL_ITEMS} />
       <Hero />
-      <Ticker />
-      <About />
-      <Services />
-      <WhyUs />
-      <Values />
-      <Credentials />
-      <Industries />
-      <Methodology />
       <CTABand />
-      <BookConsultation />
-      <Contact />
     </main>
   )
 }

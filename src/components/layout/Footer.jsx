@@ -2,9 +2,9 @@ const Footer = () => {
   return (
     <footer
       style={{
-        background: "#050e1f",
+        background: "var(--navy)",
         padding: "32px 5%",
-        borderTop: "1px solid rgba(197,160,89,0.15)",
+        borderTop: "1px solid var(--border)",
       }}
     >
       <div
@@ -13,21 +13,21 @@ const Footer = () => {
       >
         <div
           className="text-center"
-          style={{ fontSize: "11px", color: "#ffffff" }}
+          style={{ fontSize: "11px", color: "var(--white)" }}
         >
           {/* The LLP is the legal entity on both verticals, so the copyright
               names it regardless of which vertical is being viewed. */}
-          &copy; 2026 Vyomnexara Consulting LLP. All rights reserved.
+          &copy; 2026 Vyomnexara Consulting LLP &middot; LLPIN ADB-4169. All rights reserved.
         </div>
       </div>
 
       <div
         className="text-center footer-disclaimer"
         style={{
-          margin: "20px auto 0",
+          margin: "8px auto 0",
           fontSize: "11px",
           lineHeight: 1.7,
-          color: "#ffffff",
+          color: "var(--white)",
         }}
       >
         Disclaimer: This website is issued for general information about the

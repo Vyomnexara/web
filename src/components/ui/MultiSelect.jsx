@@ -6,13 +6,14 @@ const triggerStyle = (open, invalid) => ({
   alignItems: "center",
   justifyContent: "space-between",
   gap: "12px",
-  background: "rgba(255,255,255,0.05)",
-  border: `1px solid ${invalid ? "rgba(220,90,90,0.6)" : open ? "var(--gold)" : "rgba(197,160,89,0.25)"}`,
-  color: "var(--white)",
-  padding: "12px 16px",
-  fontFamily: "'Montserrat', sans-serif",
-  fontSize: "13px",
-  borderRadius: "2px",
+  background: "var(--form-surface)",
+  border: `1px solid ${invalid ? "rgba(220,90,90,0.8)" : open ? "var(--gold)" : "var(--form-control-border)"}`,
+  boxShadow: open ? "0 0 0 3px rgba(197,160,89,0.2)" : "none",
+  color: "var(--form-text)",
+  padding: "13px 14px",
+  fontFamily: 'var(--font-body)',
+  fontSize: "14px",
+  borderRadius: "4px",
   cursor: "pointer",
   textAlign: "left",
   transition: "border-color 0.2s",
@@ -26,9 +27,9 @@ const panelStyle = {
   zIndex: 20,
   maxHeight: "240px",
   overflowY: "auto",
-  background: "var(--navy-mid, #162d5e)",
-  border: "1px solid rgba(197,160,89,0.35)",
-  borderRadius: "2px",
+  background: "var(--form-panel)",
+  border: "1px solid var(--form-control-border)",
+  borderRadius: "4px",
   boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
 };
 
@@ -41,8 +42,8 @@ const optionStyle = (selected) => ({
   background: selected ? "rgba(197,160,89,0.14)" : "transparent",
   border: "none",
   borderBottom: "1px solid rgba(255,255,255,0.06)",
-  color: selected ? "var(--gold-light)" : "rgba(255,255,255,0.78)",
-  fontFamily: "'Montserrat', sans-serif",
+  color: selected ? "var(--form-accent)" : "var(--form-text-soft)",
+  fontFamily: 'var(--font-body)',
   fontSize: "13px",
   textAlign: "left",
   cursor: "pointer",
@@ -53,7 +54,7 @@ const boxStyle = (selected) => ({
   height: "14px",
   flexShrink: 0,
   borderRadius: "2px",
-  border: `1px solid ${selected ? "var(--gold)" : "rgba(255,255,255,0.35)"}`,
+  border: `1px solid ${selected ? "var(--gold)" : "var(--form-text-faint)"}`,
   background: selected ? "var(--gold)" : "transparent",
   color: "var(--navy)",
   fontSize: "10px",
@@ -75,7 +76,7 @@ const chipStyle = {
   gap: "6px",
   padding: "4px 10px",
   fontSize: "11px",
-  color: "var(--gold-light)",
+  color: "var(--form-accent)",
   background: "rgba(197,160,89,0.12)",
   border: "1px solid rgba(197,160,89,0.3)",
   borderRadius: "2px",
@@ -133,7 +134,7 @@ const MultiSelect = ({
       >
         <span
           style={{
-            color: value.length ? "var(--white)" : "rgba(255,255,255,0.4)",
+            color: value.length ? "var(--white)" : "var(--form-text-faint)",
           }}
         >
           {value.length === 0 ? placeholder : `${value.length} selected`}

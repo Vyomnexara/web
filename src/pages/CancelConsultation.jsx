@@ -2,20 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { cancelConsultation } from '../lib/api/consultations'
 
-const labelStyle = {
-  fontFamily: "'Montserrat', sans-serif",
-  fontSize: '10px',
-  fontWeight: 600,
-  letterSpacing: '2px',
-  textTransform: 'uppercase',
-  color: 'rgba(255,255,255,0.55)',
-}
 
 const bodyStyle = {
-  fontFamily: "'Montserrat', sans-serif",
+  fontFamily: 'var(--font-body)',
   fontSize: '14px',
   lineHeight: 1.8,
-  color: 'rgba(255,255,255,0.65)',
+  color: '#ffffff',
 }
 
 const CancelConsultation = () => {
@@ -68,13 +60,13 @@ const CancelConsultation = () => {
             background: 'rgba(255,255,255,0.03)',
           }}
         >
-          <p style={{ ...labelStyle, marginBottom: '18px' }}>Consultation</p>
+          <p className="form-label" style={{ marginBottom: '18px' }}>Consultation</p>
           <h1
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: 'var(--font-display)', fontStretch: '75%',
               fontSize: 'clamp(28px, 4vw, 38px)',
               fontWeight: 700,
-              color: '#fff',
+              color: 'var(--white)',
               marginBottom: '18px',
             }}
           >
@@ -99,7 +91,7 @@ const CancelConsultation = () => {
                 type="button"
                 onClick={confirm}
                 disabled={status === 'working'}
-                className="btn btn-primary"
+                className="btn-primary"
                 style={{ marginTop: '28px' }}
               >
                 {status === 'working' ? 'Cancelling…' : 'Cancel my consultation'}
@@ -110,7 +102,7 @@ const CancelConsultation = () => {
           {status === 'done' && (
             <>
               <p style={bodyStyle}>{message}</p>
-              <a href="/#book" className="btn btn-ghost" style={{ marginTop: '28px' }}>
+              <a href="/#book" className="btn-ghost" style={{ marginTop: '28px' }}>
                 Book another time
               </a>
             </>
@@ -122,7 +114,7 @@ const CancelConsultation = () => {
               <button
                 type="button"
                 onClick={confirm}
-                className="btn btn-ghost"
+                className="btn-ghost"
                 style={{ marginTop: '28px' }}
               >
                 Try again

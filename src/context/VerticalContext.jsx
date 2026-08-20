@@ -38,5 +38,5 @@ export const useVertical = () => useContext(VerticalContext)
 
 export const useIsIT = () => useContext(VerticalContext) === 'it'
 
-/* Prefixes a hash-route to the active vertical's home ("/#about" vs "/it#about"). */
+/* The active vertical's home route ("/" vs "/it"). */
 export const useHomePath = () => (useIsIT() ? '/it' : '/')

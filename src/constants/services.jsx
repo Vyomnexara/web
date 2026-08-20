@@ -2,6 +2,9 @@ const ICONS = {
   startup: (
     <path strokeLinecap="round" strokeLinejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
   ),
+  gcc: (
+    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+  ),
   secretarial: (
     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
   ),
@@ -32,6 +35,22 @@ export const SERVICES = [
     title: 'Start-Ups & MSME',
     desc: 'Company formation, statutory compliance and legal support built for early-stage and growth startups.',
     items: ['Private, Public and One Person Company registration', 'LLP, partnership firm and proprietorship setup', 'Udyam (MSME) registration and compliance', 'Startup India and DPIIT recognition', 'Government incentive and subsidy advisory', 'Delayed payment recovery and Samadhaan', 'Entity conversions across OPC, LLP and company', 'PAN, TAN, trade and other state registrations'],
+  },
+  {
+    slug: 'gcc-gbs-frameworks',
+    icon: ICONS.gcc,
+    title: 'GCCs, GBS & Compliance Frameworks',
+    desc: 'Global Capability Centers, Business Services and regulatory frameworks for multinational operations.',
+    items: [
+      'GCC and GBS setup, registration and compliance',
+      'SEZ, AEZ, STPI and FTZ registration and benefits',
+      'GIFT City and GFSC framework compliance',
+      'MNC establishment, restructuring and entity conversions',
+      'FDI, tax and transfer pricing compliance',
+      'Cross-border transaction documentation',
+      'Investment incentives, regulatory liaison and approvals',
+      'Compliance calendars, audit coordination and risk frameworks',
+    ],
   },
   {
     slug: 'corporate-secretarial',

@@ -61,14 +61,15 @@ export const IT_COMPANY = {
 };
 
 export const IT_NAV_LINKS = [
-  { label: "About", href: "/it#about" },
+  { label: "Home", href: "/it" },
+  { label: "About", href: "/it/about" },
   { label: "Services", href: "/it/services" },
-  { label: "Technology", href: "/it#technology" },
-  { label: "Industries", href: "/it#industries" },
+  { label: "Technology", href: "/it/technology" },
+  { label: "Newsroom", href: "/it/blog" },
+  { label: "Industries", href: "/it/industries" },
 ];
 
 export const IT_HERO = {
-  // eyebrow: 'Bengaluru, India',
   subtitle:
     "Software Development · Web and Applications · Data and IT Consulting",
   intro:

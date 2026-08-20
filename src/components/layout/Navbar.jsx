@@ -4,27 +4,18 @@ import { NAV_LINKS } from '../../constants'
 import { IT_NAV_LINKS } from '../../constants/it'
 import { useIsIT, useChooser } from '../../context/VerticalContext'
 
-const LogoV = () => (
-  <svg style={{ width: '36px', height: '44px', flexShrink: 0 }} viewBox="0 0 88 108" xmlns="http://www.w3.org/2000/svg">
-    <polygon points="0,0 20,0 44,82 68,0 88,0 52,108 36,108" fill="#FFFFFF" />
-    <polygon points="68,0 88,0 60,90 50,58" fill="#C5A059" />
-  </svg>
-)
-
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   /* Gates pointer events on the mobile panel until its slide-in has finished —
      see .nav-links.nav-ready in index.css. */
   const [menuReady, setMenuReady] = useState(false)
-  const [activeSection, setActiveSection] = useState('')
   const { pathname } = useLocation()
   const { openChooser } = useChooser()
   const isIT = useIsIT()
   const home = isIT ? '/it' : '/'
   const links = isIT ? IT_NAV_LINKS : NAV_LINKS
-  const servicesPath = isIT ? '/it/services' : '/services'
-  const onHome = pathname === home
+  const contact = isIT ? '/it/contact' : '/contact'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -32,27 +23,6 @@ const Navbar = () => {
     onScroll()
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  useEffect(() => {
-    if (!onHome) return
-    const sections = (isIT
-      ? ['about', 'services', 'technology', 'industries', 'contact']
-      : ['about', 'services', 'credentials', 'industries', 'contact'])
-      .map(id => document.getElementById(id))
-      .filter(Boolean)
-
-    if (!('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id)
-        })
-      },
-      { rootMargin: '-45% 0px -50% 0px' }
-    )
-    sections.forEach(s => io.observe(s))
-    return () => io.disconnect()
-  }, [onHome, isIT])
 
   /* Arm the panel only after the 350ms slide completes; disarm immediately on
      close so a stale tap cannot reach it on the way out. */
@@ -66,17 +36,17 @@ const Navbar = () => {
   }, [menuOpen])
 
   const close = () => setMenuOpen(false)
-  const isActive = href => {
-    if (href === servicesPath) return pathname === servicesPath
-    return onHome && href.includes('#') && activeSection === href.split('#')[1]
-  }
+  /* A link is lit on its own route and on nested routes (the blog stays lit
+     on a post page). Home only matches exactly, else it would light everywhere. */
+  const isActive = href =>
+    href === home ? pathname === home : pathname === href || pathname.startsWith(`${href}/`)
 
   return (
     <nav
       className="site-nav"
       style={{
         background: scrolled ? 'rgba(11,27,61,1)' : 'rgba(11,27,61,0.97)',
-        height: scrolled ? '60px' : '68px',
+        height: scrolled ? '72px' : '84px',
         boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.25)' : 'none',
       }}
     >
@@ -94,15 +64,11 @@ const Navbar = () => {
           openChooser()
         }}
       >
-        <LogoV />
-        <div className="flex flex-col" style={{ lineHeight: 1.1 }}>
-          <span className="font-cormorant" style={{ fontSize: '20px', fontWeight: 700, letterSpacing: '2px', color: 'var(--white)' }}>
-            VYOMNEXARA
-          </span>
-          <span className="uppercase" style={{ fontSize: '9px', letterSpacing: '3px', fontWeight: 500, color: 'var(--gold)' }}>
-            {isIT ? 'Information Technology' : 'Consulting LLP'}
-          </span>
-        </div>
+        <img
+          src={isIT ? '/brand/logo-full-it-inverse.png' : '/brand/logo-full-advisory-inverse.png'}
+          alt={isIT ? 'Vyomnexara Information Technology' : 'Vyomnexara Corporate Advisory'}
+          className="nav-brand-logo"
+        />
       </Link>
 
       {/* Hamburger toggle (mobile only — shown/hidden purely via CSS) */}
@@ -118,7 +84,7 @@ const Navbar = () => {
       {/* Nav links — desktop row / mobile drop panel, controlled by CSS only */}
       <ul
         className={`nav-links${menuOpen ? ' open' : ''}${menuReady ? ' nav-ready' : ''}`}
-        style={{ '--nav-top': scrolled ? '60px' : '68px' }}
+        style={{ '--nav-top': scrolled ? '72px' : '84px' }}
       >
         {links.map(link => (
           <li key={link.href}>
@@ -126,15 +92,20 @@ const Navbar = () => {
               to={link.href}
               onClick={close}
               className="nav-link"
-              style={{ color: isActive(link.href) ? 'var(--gold)' : 'rgba(255,255,255,0.75)' }}
+              style={{ color: isActive(link.href) ? 'var(--gold)' : '#ffffff' }}
             >
               {link.label}
             </Link>
           </li>
         ))}
         <li>
-          <Link to={`${home}#contact`} onClick={close} className="nav-cta">
-            Engage Us
+          <Link
+            to={contact}
+            onClick={close}
+            className="nav-link"
+            style={{ color: isActive(contact) ? 'var(--gold)' : '#ffffff' }}
+          >
+            Contact
           </Link>
         </li>
         <li>
@@ -144,12 +115,18 @@ const Navbar = () => {
             className="nav-switch"
             title={isIT ? 'Switch to Corporate Advisory' : 'Switch to Information Technology'}
           >
-            <span className="nav-switch-label">
-              {isIT ? 'Corporate Advisory' : 'Information Technology'}
+            <span className="nav-switch-text">
+              <span className="nav-switch-kicker">Switch to</span>
+              <span className="nav-switch-label">
+                {isIT ? 'Corporate Advisory' : 'Information Technology'}
+              </span>
+              {/* Shown only in the tight 901–1010px band — see index.css */}
+              <span className="nav-switch-short">{isIT ? 'Advisory' : 'IT'}</span>
             </span>
-            {/* Shown only in the tight 901–1010px band — see index.css */}
-            <span className="nav-switch-short">{isIT ? 'Advisory' : 'IT'}</span>
-            <span aria-hidden="true" style={{ marginLeft: '6px' }}>&#8646;</span>
+            <svg className="nav-switch-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 8h13l-3-3" />
+              <path d="M20 16H7l3 3" />
+            </svg>
           </Link>
         </li>
       </ul>

@@ -4,6 +4,10 @@ import { NAV_LINKS } from '../../constants'
 import { IT_NAV_LINKS } from '../../constants/it'
 import { useIsIT, useChooser } from '../../context/VerticalContext'
 
+/* Public assets must be resolved against the Vite base — the site is served
+   from a repo subpath on GitHub Pages, so a bare "/…" 404s in production. */
+const asset = file => `${import.meta.env.BASE_URL}${file}`
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -65,7 +69,7 @@ const Navbar = () => {
         }}
       >
         <img
-          src={isIT ? '/brand/logo-full-it-inverse.png' : '/brand/logo-full-advisory-inverse.png'}
+          src={asset(isIT ? 'brand/logo-full-it-inverse.png' : 'brand/logo-full-advisory-inverse.png')}
           alt={isIT ? 'Vyomnexara Information Technology' : 'Vyomnexara Corporate Advisory'}
           className="nav-brand-logo"
         />

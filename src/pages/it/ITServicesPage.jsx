@@ -4,6 +4,7 @@ import Reveal from '../../components/ui/Reveal'
 import ServiceCard from '../../components/ui/ServiceCard'
 import BulletList from '../../components/ui/BulletList'
 import CTABand from '../../components/ui/CTABand'
+import ITMethodology from '../../components/it/ITMethodology'
 
 const ITServicesPage = () => {
   return (
@@ -46,6 +47,9 @@ const ITServicesPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Delivery methodology — follows the engagement models */}
+      <ITMethodology />
 
       {/* CTA */}
       <CTABand to="/it/contact">

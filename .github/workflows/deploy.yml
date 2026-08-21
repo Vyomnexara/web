@@ -27,9 +27,9 @@ jobs:
 
       - run: npm ci
 
-      # Base path = repo name, so assets resolve under https://vyomnexara.github.io/web/
-      # If you later add a custom domain, change this to --base=/
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      # Custom domain vyomnexara.com serves the site at the root, so base is /.
+      # public/CNAME is copied into dist/ by Vite and tells Pages the domain.
+      - run: npm run build -- --base=/
         env:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
 

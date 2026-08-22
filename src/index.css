@@ -1132,8 +1132,12 @@ blockquote {
     padding: 0 0 8px;
   }
   .founder-portrait {
-    aspect-ratio: 4 / 3;
-    border-radius: 6px 6px 0 0;
+    /* The source photo is portrait (0.73); a landscape box would crop the
+       subject badly, so keep it upright and cap the height instead. */
+    aspect-ratio: 3 / 4;
+    max-width: 320px;
+    margin: 0 auto;
+    border-radius: 6px;
   }
   .founder-body {
     padding: 28px 24px 32px;

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Transactional page, no search value.
+Disallow: /consultation/
+
+Sitemap: https://vyomnexara.com/sitemap.xml

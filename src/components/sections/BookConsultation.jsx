@@ -64,6 +64,9 @@ const BookConsultation = ({ embedded = false }) => {
     confirmation,
     submit,
     reset,
+    payment,
+    paymentError,
+    retryPayment,
   } = useConsultationBooking(vertical)
 
   // Land on the first day that has something free rather than an empty one.
@@ -79,6 +82,108 @@ const BookConsultation = ({ embedded = false }) => {
   )
 
   const isSubmitting = status === 'submitting'
+
+  // Shown on the button so the fee is never a surprise at checkout.
+  const fee =
+    payment?.required && payment.amountPaise
+      ? new Intl.NumberFormat('en-IN', {
+          style: 'currency',
+          currency: payment.currency ?? 'INR',
+          maximumFractionDigits: 0,
+        }).format(payment.amountPaise / 100)
+      : null
+
+  const panelStyle = {
+    maxWidth: '620px',
+    margin: '0 auto',
+    textAlign: 'center',
+    padding: '48px 32px',
+    border: '1px solid rgba(197,160,89,0.3)',
+    borderTop: '3px solid var(--gold)',
+    borderRadius: '4px',
+    background: 'var(--form-surface)',
+  }
+
+  const bodyText = {
+    fontFamily: 'var(--font-body)',
+    fontSize: '14px',
+    lineHeight: 1.7,
+    color: 'var(--form-text)',
+  }
+
+  if (status === 'paying') {
+    return (
+      <Frame embedded={embedded}>
+        <Reveal>
+          <div style={panelStyle}>
+            <p className="form-label" style={{ marginBottom: '18px' }}>Payment</p>
+            <p style={bodyText}>Opening the payment window…</p>
+          </div>
+        </Reveal>
+      </Frame>
+    )
+  }
+
+  if (status === 'verifying') {
+    return (
+      <Frame embedded={embedded}>
+        <Reveal>
+          <div style={panelStyle}>
+            <p className="form-label" style={{ marginBottom: '18px' }}>Almost there</p>
+            <p style={bodyText}>
+              Your payment went through and we are confirming it now. Your slot is
+              held — you will get an email once it settles, usually within a minute.
+            </p>
+          </div>
+        </Reveal>
+      </Frame>
+    )
+  }
+
+  if (status === 'unpaid' && confirmation?.reference) {
+    return (
+      <Frame embedded={embedded}>
+        <Reveal>
+          <div style={panelStyle}>
+            <p className="form-label" style={{ marginBottom: '18px' }}>
+              Payment pending
+            </p>
+            <h2
+              className="font-display"
+              style={{
+                fontSize: 'clamp(24px, 3.5vw, 32px)',
+                fontWeight: 700,
+                color: 'var(--form-text)',
+                marginBottom: '16px',
+              }}
+            >
+              Your slot is held
+            </h2>
+            <p style={{ ...bodyText, marginBottom: '10px' }}>
+              {fullWhen(confirmation.startsAt)}
+            </p>
+            <p style={{ ...bodyText, fontSize: '13px' }}>
+              Complete payment to confirm it. The hold is released if payment is
+              not completed.
+            </p>
+            {paymentError && (
+              <div style={{ marginTop: '18px' }}>
+                <FormNotice tone="error">{paymentError}</FormNotice>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={retryPayment}
+              className="btn-ghost"
+              style={{ marginTop: '24px' }}
+            >
+              Complete payment
+            </button>
+          </div>
+        </Reveal>
+      </Frame>
+    )
+  }
 
   if (status === 'success' && confirmation?.reference) {
     return (
@@ -313,7 +418,11 @@ const BookConsultation = ({ embedded = false }) => {
                     disabled={isSubmitting}
                     style={{ marginTop: '8px', alignSelf: 'flex-start' }}
                   >
-                    {isSubmitting ? 'Booking…' : 'Confirm booking'}
+                    {isSubmitting
+                      ? 'Booking…'
+                      : fee
+                        ? `Confirm and pay ${fee}`
+                        : 'Confirm booking'}
                   </button>
 
                   <p

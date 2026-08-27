@@ -4,6 +4,12 @@ import {
   fetchAvailability,
   HONEYPOT_FIELD,
 } from '../lib/api/consultations.js'
+import {
+  createPaymentOrder,
+  fetchPaymentConfig,
+  verifyPayment,
+} from '../lib/api/payments.js'
+import { loadCheckout, CHECKOUT_THEME } from '../lib/razorpay.js'
 import { ApiError } from '../lib/api/client.js'
 
 const EMPTY = {
@@ -58,6 +64,9 @@ export function useConsultationBooking(vertical = 'advisory') {
   const [status, setStatus] = useState('idle')
   const [confirmation, setConfirmation] = useState(null)
 
+  const [payment, setPayment] = useState(null)
+  const [paymentError, setPaymentError] = useState(null)
+
   const submitAbort = useRef(null)
   const mounted = useRef(true)
 
@@ -96,6 +105,19 @@ export function useConsultationBooking(vertical = 'advisory') {
     [vertical],
   )
 
+  useEffect(() => {
+    const controller = new AbortController()
+    fetchPaymentConfig({ signal: controller.signal })
+      .then(result => {
+        if (mounted.current) setPayment(result)
+      })
+      .catch(() => {
+        // No payment config means booking still works, free of charge.
+        if (mounted.current) setPayment({ required: false })
+      })
+    return () => controller.abort()
+  }, [])
+
   // Fetching the calendar is the effect's whole purpose, and load() sets state
   // once the request resolves rather than during render.
   useEffect(() => {
@@ -129,6 +151,77 @@ export function useConsultationBooking(vertical = 'advisory') {
     })
   }, [])
 
+  /**
+   * Opens Checkout for a booking whose slot is already held. The hold expires
+   * server-side, so an abandoned payment releases the slot rather than
+   * blocking it.
+   */
+  const startPayment = useCallback(async booking => {
+    setPaymentError(null)
+    setStatus('paying')
+
+    try {
+      const [order, Razorpay] = await Promise.all([
+        createPaymentOrder({
+          reference: booking.reference,
+          token: booking.cancelToken,
+        }),
+        loadCheckout(),
+      ])
+      if (!mounted.current) return
+
+      const checkout = new Razorpay({
+        key: order.keyId,
+        amount: order.amountPaise,
+        currency: order.currency,
+        order_id: order.orderId,
+        name: 'Vyomnexara',
+        description: 'Consultation fee',
+        prefill: {
+          name: order.name ?? '',
+          email: order.email ?? '',
+          contact: order.phone ?? '',
+        },
+        notes: { reference: order.reference },
+        theme: CHECKOUT_THEME,
+        modal: {
+          ondismiss: () => {
+            if (mounted.current) setStatus('unpaid')
+          },
+        },
+        handler: async response => {
+          try {
+            await verifyPayment(response)
+            if (mounted.current) setStatus('success')
+          } catch {
+            // The webhook settles it regardless, so this is not a failure.
+            if (mounted.current) setStatus('verifying')
+          }
+        },
+      })
+
+      checkout.on('payment.failed', () => {
+        if (!mounted.current) return
+        setStatus('unpaid')
+        setPaymentError('That payment did not go through. Please try again.')
+      })
+
+      checkout.open()
+    } catch (err) {
+      if (!mounted.current) return
+      setStatus('unpaid')
+      setPaymentError(
+        err instanceof ApiError
+          ? err.message
+          : 'Could not open the payment window. Please try again.',
+      )
+    }
+  }, [])
+
+  const retryPayment = useCallback(() => {
+    if (confirmation?.reference) startPayment(confirmation)
+  }, [confirmation, startPayment])
+
   const submit = useCallback(
     async event => {
       event?.preventDefault?.()
@@ -148,9 +241,12 @@ export function useConsultationBooking(vertical = 'advisory') {
           { signal: controller.signal },
         )
         if (!mounted.current) return
-        setStatus('success')
         setConfirmation(result)
         setForm(EMPTY)
+
+        // A held booking is not confirmed until the fee settles.
+        if (result.paymentRequired) startPayment(result)
+        else setStatus('success')
       } catch (err) {
         if (err.name === 'AbortError' || !mounted.current) return
         setStatus('error')
@@ -167,12 +263,13 @@ export function useConsultationBooking(vertical = 'advisory') {
         setConfirmation({ error: err.message })
       }
     },
-    [form, slot, vertical, load],
+    [form, slot, vertical, load, startPayment],
   )
 
   const reset = useCallback(() => {
     setStatus('idle')
     setConfirmation(null)
+    setPaymentError(null)
     setSlot(null)
     setErrors({})
     load()
@@ -200,5 +297,8 @@ export function useConsultationBooking(vertical = 'advisory') {
     confirmation,
     submit,
     reset,
+    payment,
+    paymentError,
+    retryPayment,
   }
 }

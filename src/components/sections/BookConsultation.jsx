@@ -83,14 +83,16 @@ const BookConsultation = ({ embedded = false }) => {
 
   const isSubmitting = status === 'submitting'
 
-  // Shown on the button so the fee is never a surprise at checkout.
+  // Fees are per vertical: corporate advisory is paid, IT is free. Shown on
+  // the button so the charge is never a surprise at checkout.
+  const feePaise = payment?.feeByVertical?.[vertical] ?? 0
   const fee =
-    payment?.required && payment.amountPaise
+    feePaise > 0
       ? new Intl.NumberFormat('en-IN', {
           style: 'currency',
           currency: payment.currency ?? 'INR',
           maximumFractionDigits: 0,
-        }).format(payment.amountPaise / 100)
+        }).format(feePaise / 100)
       : null
 
   const panelStyle = {

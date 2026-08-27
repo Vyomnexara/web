@@ -113,7 +113,7 @@ export function useConsultationBooking(vertical = 'advisory') {
       })
       .catch(() => {
         // No payment config means booking still works, free of charge.
-        if (mounted.current) setPayment({ required: false })
+        if (mounted.current) setPayment({ feeByVertical: {} })
       })
     return () => controller.abort()
   }, [])

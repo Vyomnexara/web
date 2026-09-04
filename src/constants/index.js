@@ -175,11 +175,13 @@ export const ADVISORY_SERVICE_OPTIONS = [
 ]
 
 export const IT_SERVICE_OPTIONS = [
+  'DPDP Software for Enterprises',
   'Software Development',
   'Application Development',
   'Website Creation',
   'Database and Cloud',
   'Dashboards and Data',
   'Process Improvement',
+  'IT Consulting and Support',
   'Other',
 ]

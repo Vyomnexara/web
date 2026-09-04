@@ -52,6 +52,13 @@ const ICONS = {
       d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"
     />
   ),
+  dpdp: (
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
+    />
+  ),
 };
 
 export const IT_COMPANY = {
@@ -86,6 +93,7 @@ export const IT_HERO = {
 };
 
 export const IT_TICKER_ITEMS = [
+  "DPDP Compliance Software",
   "Software Development",
   "Web Applications",
   "Mobile Applications",
@@ -343,6 +351,22 @@ export const IT_INDUSTRIES = [
    KPI dashboards, Power BI/Tableau) are omitted. */
 export const IT_SERVICES = [
   {
+    slug: "dpdp-compliance-software",
+    icon: ICONS.dpdp,
+    title: "DPDP Software for Enterprises",
+    desc: "Software that helps enterprises operationalize the Digital Personal Data Protection Act, 2023.",
+    items: [
+      "DPDP readiness assessment and gap analysis",
+      "Personal data discovery and classification",
+      "Data inventory and processing records (RoPA)",
+      "Consent management platform implementation",
+      "Data principal rights request portal",
+      "Breach detection, logging and reporting workflows",
+      "Retention schedules and automated data deletion",
+      "Compliance dashboards and audit trails",
+    ],
+  },
+  {
     slug: "software-development",
     icon: ICONS.software,
     title: "Software Development",
@@ -354,18 +378,8 @@ export const IT_SERVICES = [
       "API design and integration",
       "Microservices and modular architecture",
       "Legacy system modernization",
-      "Requirement analysis and solution design",
-      "Agile development and sprints",
-      "Code review and quality assurance",
-      "Automated and manual testing",
       "ERP and CRM customization",
-      "Workflow and approval systems",
-      "Inventory and order management",
-      "Document and content management",
-      "Third party system integration",
-      "Role based access and security",
-      "Reporting and audit trails",
-      "Deployment and rollout support",
+      "Code review, testing and quality assurance",
     ],
   },
   {
@@ -378,17 +392,10 @@ export const IT_SERVICES = [
       "Progressive web apps (PWA)",
       "Admin panels and dashboards",
       "Customer and vendor portals",
-      "Real time and interactive apps",
-      "Responsive UI development",
       "UI / UX design and prototyping",
-      "Accessibility and performance tuning",
       "Android and iOS applications",
       "Cross platform apps (Flutter)",
-      "App store deployment support",
-      "Push notifications and integrations",
-      "App maintenance and updates",
-      "Performance monitoring",
-      "Version and release management",
+      "App store deployment and maintenance",
     ],
   },
   {
@@ -399,17 +406,12 @@ export const IT_SERVICES = [
     items: [
       "Corporate and business websites",
       "Landing pages and microsites",
-      "Blog and content platforms",
       "Website redesign and migration",
-      "SEO ready development",
-      "Speed and performance tuning",
       "Responsive, mobile first design",
+      "SEO ready development",
       "Online stores and product catalogs",
       "Payment gateway integration",
-      "Cart, checkout and order flows",
-      "Content management setup",
       "Domain, hosting and SSL setup",
-      "Analytics and tracking integration",
     ],
   },
   {
@@ -420,19 +422,12 @@ export const IT_SERVICES = [
     items: [
       "Database design and data modelling",
       "Query and performance optimization",
-      "Indexing and tuning",
       "Data migration and integration",
       "Backup and recovery setup",
-      "SQL and NoSQL databases",
       "Database security and access control",
-      "Monitoring and health checks",
       "Cloud migration and setup (AWS, Azure, GCP)",
-      "Server configuration and management",
-      "CI / CD pipeline setup",
-      "Containerization (Docker)",
-      "Deployment automation",
+      "CI / CD pipelines and containerization",
       "Monitoring, logging and alerts",
-      "Cost and performance optimization",
     ],
   },
   {
@@ -448,11 +443,7 @@ export const IT_SERVICES = [
       "Role based data views",
       "Data warehouse and pipeline setup",
       "ETL and data integration",
-      "Data cleaning and transformation",
-      "API and third party data feeds",
       "Trend and performance analysis",
-      "Data driven decision support",
-      "Custom analytics solutions",
     ],
   },
   {
@@ -464,16 +455,11 @@ export const IT_SERVICES = [
       "Workflow automation",
       "Business process automation (BPA)",
       "Task and approval automation",
-      "Notification and alert systems",
       "Manual process digitization",
       "Form and document automation",
-      "Scheduled jobs and batch processing",
       "System and API integration",
-      "Data synchronization across tools",
       "ERP, CRM and tool connectivity",
-      "Process mapping and analysis",
-      "Efficiency and bottleneck reviews",
-      "Standard operating procedures (SOPs)",
+      "Process mapping and bottleneck reviews",
     ],
   },
   {
@@ -484,18 +470,11 @@ export const IT_SERVICES = [
     items: [
       "Technology strategy and roadmap",
       "Architecture and solution consulting",
-      "Digital transformation advisory",
       "Technology selection and evaluation",
       "IT audit and process review",
-      "Requirement and feasibility studies",
       "Project scoping and estimation",
-      "Vendor and tool evaluation",
       "Application maintenance and support",
-      "Bug fixes and enhancements",
-      "Managed IT services",
-      "SLA based support",
-      "Monitoring and uptime management",
-      "Security patches and updates",
+      "Managed IT services and SLA based support",
       "Documentation and knowledge transfer",
     ],
   },

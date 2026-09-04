@@ -52,7 +52,7 @@ const ITServicesPage = () => {
       <ITMethodology />
 
       {/* CTA */}
-      <CTABand to="/it/contact">
+      <CTABand to="/contact">
         Not sure which service fits? <em style={{ fontStyle: 'normal' }}>Talk to us.</em>
       </CTABand>
     </main>

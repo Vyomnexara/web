@@ -19,7 +19,7 @@ const Navbar = () => {
   const isIT = useIsIT()
   const home = isIT ? '/it' : '/'
   const links = isIT ? IT_NAV_LINKS : NAV_LINKS
-  const contact = isIT ? '/it/contact' : '/contact'
+  const contact = '/contact'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)

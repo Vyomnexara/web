@@ -87,7 +87,7 @@ const ITHero = () => {
 
           <div className="hero-in flex gap-4 flex-wrap" style={{ '--hero-delay': '360ms' }}>
             <Link to="/it/services" className="btn-primary">Explore Services</Link>
-            <Link to="/it/contact" className="btn-ghost">Start Conversation</Link>
+            <Link to="/contact" className="btn-ghost">Start Conversation</Link>
           </div>
         </div>
 

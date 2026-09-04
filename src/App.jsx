@@ -1,5 +1,5 @@
 import { useEffect, lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import VerticalChooser from "./components/VerticalChooser";
 import { VerticalProvider } from "./context/VerticalContext";
@@ -14,7 +14,6 @@ import ITAboutPage from "./pages/it/ITAboutPage";
 import ITServicesPage from "./pages/it/ITServicesPage";
 import ITTechnologyPage from "./pages/it/ITTechnologyPage";
 import ITIndustriesPage from "./pages/it/ITIndustriesPage";
-import ITContactPage from "./pages/it/ITContactPage";
 import CancelConsultation from "./pages/CancelConsultation";
 import Blog from "./pages/Blog";
 /* Markdown renderer is ~200 kB and only a post page needs it, so it is split
@@ -64,7 +63,9 @@ function App() {
             <Route path="/it/services" element={<ITServicesPage />} />
             <Route path="/it/technology" element={<ITTechnologyPage />} />
             <Route path="/it/industries" element={<ITIndustriesPage />} />
-            <Route path="/it/contact" element={<ITContactPage />} />
+            {/* Contact is shared: the enquiry form picks the practice, so the
+                old per-vertical URL redirects rather than 404ing. */}
+            <Route path="/it/contact" element={<Navigate to="/contact" replace />} />
             <Route path="/it/blog" element={<Blog />} />
             <Route path="/it/blog/:slug" element={<Suspense fallback={null}><BlogPost /></Suspense>} />
 

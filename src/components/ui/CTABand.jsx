@@ -22,7 +22,7 @@ const CTABand = ({ to, children }) => {
         >
           {message}
         </div>
-        <Link to={to ?? (isIT ? '/it/contact' : '/contact')} className="btn-navy">Start Conversation</Link>
+        <Link to={to ?? '/contact'} className="btn-navy">Start Conversation</Link>
       </Reveal>
     </div>
   )

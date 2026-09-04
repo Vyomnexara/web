@@ -49,9 +49,15 @@ const PAGE_SIZE = 25
 
 const Newsroom = () => {
   const vertical = useVertical()
-  const categories = useNewsCategories()
+
+  /* The scraped feed is corporate-regulatory (RBI, SEBI, the exchanges, the
+     tribunals), so it belongs to advisory. IT has no feed of its own yet and
+     shows a placeholder rather than borrowing advisory's. */
+  const isAdvisory = vertical !== 'it'
+
+  const categories = useNewsCategories({ enabled: isAdvisory })
   const [category, setCategory] = useState(null)
-  const { articles, status } = useNews({ category })
+  const { articles, status } = useNews({ category, enabled: isAdvisory })
 
   /* Paging is reset by the same handler that changes the filter, so no
      effect is needed to keep the two in step. Clamping below also covers the
@@ -92,6 +98,17 @@ const Newsroom = () => {
 
       <section className="newsroom-band" style={{ background: 'var(--off-white)' }}>
         <div className="section-inner">
+          {!isAdvisory ? (
+            <Reveal variant="up" className="newsroom-soon">
+              <div className="newsroom-soon-mark" />
+              <h2 className="font-display newsroom-soon-title">Coming soon</h2>
+              <p className="newsroom-soon-text">
+                Technology and telecom updates are on their way. In the meantime, the
+                corporate advisory newsroom carries the regulatory feed.
+              </p>
+            </Reveal>
+          ) : (
+          <>
           <p className="newsroom-intro">
             Regulatory updates gathered daily from the official sources — RBI, SEBI,
             the exchanges and the tribunals. Every headline links straight to the issuing
@@ -193,6 +210,8 @@ const Newsroom = () => {
                 Next →
               </button>
             </nav>
+          )}
+          </>
           )}
         </div>
       </section>

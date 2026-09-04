@@ -9,12 +9,12 @@ import { listNews, listSources } from '../lib/api/news.js'
  * by filter so a slow response for a previous category cannot overwrite the
  * current one.
  */
-export function useNews({ category, limit = 200 } = {}) {
+export function useNews({ category, limit = 200, enabled = true } = {}) {
   const filterKey = category ?? ''
   const [result, setResult] = useState({
     key: filterKey,
     articles: [],
-    status: 'loading',
+    status: enabled ? 'loading' : 'ready',
     error: null,
   })
 
@@ -27,6 +27,10 @@ export function useNews({ category, limit = 200 } = {}) {
   }, [])
 
   useEffect(() => {
+    /* A disabled caller wants no feed at all — skip the request rather than
+       fetching and discarding, so the API is never called needlessly. */
+    if (!enabled) return undefined
+
     const controller = new AbortController()
 
     listNews({ category, limit }, { signal: controller.signal })
@@ -45,7 +49,7 @@ export function useNews({ category, limit = 200 } = {}) {
       })
 
     return () => controller.abort()
-  }, [category, limit, filterKey])
+  }, [category, limit, filterKey, enabled])
 
   /* While a new filter is in flight the previous filter's articles are not
      ours to show, so report an empty loading list instead. */
@@ -58,10 +62,12 @@ export function useNews({ category, limit = 200 } = {}) {
 }
 
 /** Category list for the filter bar. Failures are non-fatal — the bar hides. */
-export function useNewsCategories() {
+export function useNewsCategories({ enabled = true } = {}) {
   const [categories, setCategories] = useState([])
 
   useEffect(() => {
+    if (!enabled) return undefined
+
     const controller = new AbortController()
 
     listSources({ signal: controller.signal })
@@ -71,7 +77,7 @@ export function useNewsCategories() {
       .catch(() => {})
 
     return () => controller.abort()
-  }, [])
+  }, [enabled])
 
   return categories
 }

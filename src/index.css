@@ -1189,6 +1189,209 @@ blockquote {
   color: var(--charcoal-light);
 }
 
+/* Newsroom intro */
+.newsroom-intro {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--charcoal);
+  max-width: 680px;
+  margin-bottom: 36px;
+}
+
+/* Newsroom category filter */
+.newsroom-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 56px;
+}
+.newsroom-tag {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--charcoal-light);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.newsroom-tag:hover {
+  border-color: var(--gold);
+  color: var(--navy);
+}
+.newsroom-tag.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* Newsroom day group */
+.newsroom-day {
+  margin-bottom: 48px;
+}
+.newsroom-day-label {
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.newsroom-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.newsroom-item + .newsroom-item {
+  border-top: 1px solid var(--border);
+}
+/* Source rail on the left, headline on the right; collapses to stacked rows
+   on narrow screens where a fixed rail would squeeze the title. */
+.newsroom-item-link {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 18px 12px;
+  margin: 0 -12px;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+.newsroom-item-link:hover {
+  background: var(--gold-08);
+}
+.newsroom-item-source {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.newsroom-item-feed {
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--charcoal-light);
+}
+.newsroom-item-title {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--charcoal);
+}
+.newsroom-item-link:hover .newsroom-item-title {
+  color: var(--navy);
+}
+@media (max-width: 720px) {
+  .newsroom-item-link {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .newsroom-item-source {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+.newsroom-notice {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--charcoal-light);
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* Newsroom loading state */
+.newsroom-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 0;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  color: var(--charcoal-light);
+}
+.newsroom-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--gold-15);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: newsroomSpin 0.7s linear infinite;
+}
+@keyframes newsroomSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .newsroom-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Newsroom pager */
+.newsroom-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.newsroom-page-btn {
+  background: transparent;
+  border: 1px solid var(--navy);
+  border-radius: 2px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.newsroom-page-btn:hover:not(:disabled) {
+  background: var(--navy);
+  color: var(--white);
+}
+/* Disabled ends stay in place rather than shifting the row as pages change. */
+.newsroom-page-btn:disabled {
+  border-color: var(--border);
+  color: var(--charcoal-light);
+  opacity: 0.5;
+  cursor: default;
+}
+.newsroom-page-status {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--charcoal-light);
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .newsroom-pager {
+    gap: 14px;
+  }
+  .newsroom-page-btn {
+    padding: 11px 16px;
+  }
+}
+
 /* Hero keyword cloud: service terms scattered across the navy, each zooming
    in and out while fading on its own cycle. Purely decorative. */
 .hero-keywords {

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { IT_HERO } from '../../constants/it'
 
 /* Service keywords that drift in the hero background, each zooming in and
-   out on its own cycle — same treatment as the Corporate Advisory hero.
+   out on its own cycle.
    They live in the bands above and below the content (y 6–26% and 76–96%)
    so they never cross it. x/y in %, size in px. */
 export const KEYWORDS = [
@@ -86,13 +86,13 @@ const ITHero = () => {
           </p>
 
           <div className="hero-in flex gap-4 flex-wrap" style={{ '--hero-delay': '360ms' }}>
-            <Link to="/it/services" className="btn-primary">Explore Services</Link>
+            <Link to="/services" className="btn-primary">Explore Services</Link>
             <Link to="/contact" className="btn-ghost">Start Conversation</Link>
           </div>
         </div>
 
         {/* ── Right column: capability pillars ── */}
-        {/* Stat ledger — same treatment as the Corporate Advisory hero */}
+        {/* Stat ledger */}
         <div
           className="hero-in"
           style={{ '--hero-delay': '480ms', borderTop: '1px solid var(--border)' }}

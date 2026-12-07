@@ -1,7 +1,7 @@
 import Reveal from './Reveal'
 import BulletList from './BulletList'
 
-/* Detailed service card shared by both verticals' Services pages.
+/* Detailed service card on the Services page.
    Service: { slug, title, desc, items, icon } */
 const ServiceCard = ({ service, index }) => (
   <Reveal

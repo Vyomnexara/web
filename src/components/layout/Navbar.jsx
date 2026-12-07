@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { NAV_LINKS } from '../../constants'
 import { IT_NAV_LINKS } from '../../constants/it'
-import { useIsIT, useChooser } from '../../context/VerticalContext'
 
 /* Public assets must be resolved against the Vite base — the site is served
    from a repo subpath on GitHub Pages, so a bare "/…" 404s in production. */
@@ -15,10 +13,8 @@ const Navbar = () => {
      see .nav-links.nav-ready in index.css. */
   const [menuReady, setMenuReady] = useState(false)
   const { pathname } = useLocation()
-  const { openChooser } = useChooser()
-  const isIT = useIsIT()
-  const home = isIT ? '/it' : '/'
-  const links = isIT ? IT_NAV_LINKS : NAV_LINKS
+  const home = '/'
+  const links = IT_NAV_LINKS
   const contact = '/contact'
 
   useEffect(() => {
@@ -54,23 +50,10 @@ const Navbar = () => {
         boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.25)' : 'none',
       }}
     >
-      {/* Brand — opens the vertical chooser. Kept as a Link so middle-click and
-          "open in new tab" still reach the vertical's home page; only the plain
-          left-click is intercepted. */}
-      <Link
-        to={home}
-        className="nav-brand"
-        aria-haspopup="dialog"
-        onClick={e => {
-          close()
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-          e.preventDefault()
-          openChooser()
-        }}
-      >
+      <Link to={home} className="nav-brand" onClick={close}>
         <img
-          src={asset(isIT ? 'brand/logo-full-it-inverse.png' : 'brand/logo-full-advisory-inverse.png')}
-          alt={isIT ? 'Vyomnexara Information Technology' : 'Vyomnexara Corporate Advisory'}
+          src={asset('brand/logo-full-llp-inverse.png')}
+          alt="Vyomnexara Consulting LLP"
           className="nav-brand-logo"
         />
       </Link>
@@ -110,27 +93,6 @@ const Navbar = () => {
             style={{ color: isActive(contact) ? 'var(--gold)' : '#ffffff' }}
           >
             Contact
-          </Link>
-        </li>
-        <li>
-          <Link
-            to={isIT ? '/' : '/it'}
-            onClick={close}
-            className="nav-switch"
-            title={isIT ? 'Switch to Corporate Advisory' : 'Switch to Information Technology'}
-          >
-            <span className="nav-switch-text">
-              <span className="nav-switch-kicker">Switch to</span>
-              <span className="nav-switch-label">
-                {isIT ? 'Corporate Advisory' : 'Information Technology'}
-              </span>
-              {/* Shown only in the tight 901–1010px band — see index.css */}
-              <span className="nav-switch-short">{isIT ? 'Advisory' : 'IT'}</span>
-            </span>
-            <svg className="nav-switch-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 8h13l-3-3" />
-              <path d="M20 16H7l3 3" />
-            </svg>
           </Link>
         </li>
       </ul>

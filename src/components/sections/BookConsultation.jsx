@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react'
-import { useIsIT, useVertical } from '../../context/VerticalContext'
 import { useConsultationBooking } from '../../hooks/useConsultationBooking'
 import { HONEYPOT_FIELD } from '../../lib/api/consultations'
 import SectionHeader from '../ui/SectionHeader'
@@ -42,8 +41,6 @@ const Frame = ({ embedded, children }) =>
   )
 
 const BookConsultation = ({ embedded = false }) => {
-  const isIT = useIsIT()
-  const vertical = useVertical()
 
   const {
     from,
@@ -67,7 +64,7 @@ const BookConsultation = ({ embedded = false }) => {
     payment,
     paymentError,
     retryPayment,
-  } = useConsultationBooking(vertical)
+  } = useConsultationBooking()
 
   // Land on the first day that has something free rather than an empty one.
   useEffect(() => {
@@ -83,9 +80,9 @@ const BookConsultation = ({ embedded = false }) => {
 
   const isSubmitting = status === 'submitting'
 
-  // Fees are per vertical: corporate advisory is paid, IT is free. Shown on
-  // the button so the charge is never a surprise at checkout.
-  const feePaise = payment?.feeByVertical?.[vertical] ?? 0
+  // The fee comes from the server's payment config (zero means free). Shown
+  // on the button so the charge is never a surprise at checkout.
+  const feePaise = payment?.feeByVertical?.it ?? 0
   const fee =
     feePaise > 0
       ? new Intl.NumberFormat('en-IN', {
@@ -258,11 +255,7 @@ const BookConsultation = ({ embedded = false }) => {
           <SectionHeader
             eyebrow="Consultation"
             title="Book a Conversation"
-            subtitle={
-              isIT
-                ? 'Pick a time that suits you and we will talk through your build, your team, or the system you need reviewed.'
-                : 'Pick a time that suits you and we will talk through your mandate, your compliance position, or the opinion you need.'
-            }
+            subtitle="Pick a time that suits you and we will talk through your build, your team, or the system you need reviewed."
             light
           />
         )}
@@ -381,7 +374,7 @@ const BookConsultation = ({ embedded = false }) => {
                         name="topic"
                         type="text"
                         required
-                        placeholder={isIT ? 'e.g. platform rebuild' : 'e.g. annual compliance'}
+                        placeholder="e.g. platform rebuild"
                         value={form.topic}
                         onChange={setField('topic')}
                         disabled={isSubmitting}

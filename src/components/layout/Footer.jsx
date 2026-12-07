@@ -42,8 +42,8 @@ const Footer = () => {
           className="text-center"
           style={{ fontSize: "11px", color: "var(--white)" }}
         >
-          {/* The LLP is the legal entity on both verticals, so the copyright
-              names it regardless of which vertical is being viewed. */}
+          {/* The LLP is the legal entity behind the brand, so the copyright
+              names it. */}
           &copy; 2026 Vyomnexara Consulting LLP &middot; LLPIN ADB-4169. All rights reserved.
         </div>
       </div>

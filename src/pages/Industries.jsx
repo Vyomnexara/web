@@ -1,17 +1,17 @@
 import PageHeader from '../components/ui/PageHeader'
-import Industries from '../components/sections/Industries'
+import ITIndustries from '../components/it/ITIndustries'
 import CTABand from '../components/ui/CTABand'
 
 const IndustriesPage = () => {
   return (
     <main>
       <PageHeader
-        image="industries.jpg"
+        image="it-industries.jpg"
         eyebrow={null}
         title="Industries We"
         accent="Serve"
       />
-      <Industries />
+      <ITIndustries />
       <CTABand />
     </main>
   )

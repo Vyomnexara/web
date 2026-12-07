@@ -1,14 +1,9 @@
-import {
-  ADVISORY_SERVICE_OPTIONS,
-  COMPANY,
-  IT_SERVICE_OPTIONS,
-} from '../../constants'
-import { useIsIT, useVertical } from '../../context/VerticalContext'
+import { COMPANY, IT_SERVICE_OPTIONS } from '../../constants'
 import { useContactForm } from '../../hooks/useContactForm'
 import { HONEYPOT_FIELD } from '../../lib/api/contact'
 import SectionHeader from '../ui/SectionHeader'
 import Reveal from '../ui/Reveal'
-import { Field, Input, Textarea, SegmentedControl, Honeypot, FormNotice, MultiSelect } from '../ui/form'
+import { Field, Input, Textarea, Honeypot, FormNotice, MultiSelect } from '../ui/form'
 
 const linkStyle = { color: 'inherit', textDecoration: 'none' }
 
@@ -60,11 +55,6 @@ const AUTOCOMPLETE = {
   phone: 'tel',
 }
 
-const VERTICAL_OPTIONS = [
-  { key: 'advisory', label: 'Corporate Advisory' },
-  { key: 'it', label: 'Information Technology' },
-]
-
 /* Section frame; when `embedded` (inside the Contact page tabs) the outer
    section, inner wrapper and header are dropped and only the content renders. */
 const Frame = ({ embedded, children }) =>
@@ -78,22 +68,15 @@ const Frame = ({ embedded, children }) =>
 
 /* `view`: 'both' (form + details side by side), 'form' or 'details' alone. */
 const Contact = ({ embedded = false, view = 'both' }) => {
-  const isIT = useIsIT()
-  const vertical = useVertical()
   const {
     form,
     errors,
     feedback,
-    vertical: selectedVertical,
-    chooseVertical,
     setField,
     setServices,
     submit,
     isSubmitting,
-  } = useContactForm(vertical)
-
-  const serviceOptions =
-    selectedVertical === 'it' ? IT_SERVICE_OPTIONS : ADVISORY_SERVICE_OPTIONS
+  } = useContactForm()
 
   return (
     <Frame embedded={embedded}>
@@ -101,11 +84,7 @@ const Contact = ({ embedded = false, view = 'both' }) => {
           <SectionHeader
             eyebrow="Get in Touch"
             title="Engage Vyomnexara"
-            subtitle={
-              isIT
-                ? 'Whether you need a new build, a dedicated team, an audit of an existing system, or ongoing managed support, reach out and we will revert within one business day.'
-                : 'Whether you need ongoing retainer support, a Virtual Company Secretary, a project mandate, or a one-time advisory opinion, reach out and we will revert within one business day.'
-            }
+            subtitle="Whether you need a new build, a dedicated team, an audit of an existing system, or ongoing managed support, reach out and we will revert within one business day."
             light
           />
         )}
@@ -118,16 +97,6 @@ const Contact = ({ embedded = false, view = 'both' }) => {
           {view !== 'details' && (
           <Reveal variant="left">
             <form onSubmit={submit} noValidate className="flex flex-col" style={{ gap: '18px' }}>
-              <Field id="contact-vertical" label="Enquiry For">
-                <SegmentedControl
-                  label="Enquiry for"
-                  options={VERTICAL_OPTIONS.map(({ key, label }) => ({ value: key, label }))}
-                  value={selectedVertical}
-                  onChange={chooseVertical}
-                  disabled={isSubmitting}
-                />
-              </Field>
-
               {FIELDS.map(({ id, label, type, placeholder, optional }) => (
                 <Field key={id} id={`contact-${id}`} label={label} optional={optional} error={errors[id]}>
                   {props => (
@@ -147,7 +116,7 @@ const Contact = ({ embedded = false, view = 'both' }) => {
 
               <Field id="contact-services" label="Services Required">
                 <MultiSelect
-                  options={serviceOptions}
+                  options={IT_SERVICE_OPTIONS}
                   value={form.services}
                   onChange={setServices}
                   disabled={isSubmitting}

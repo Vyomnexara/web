@@ -2,11 +2,11 @@ import { request } from './client.js'
 
 export const HONEYPOT_FIELD = 'website'
 
-export function fetchAvailability({ from, days = 14, vertical } = {}, { signal } = {}) {
+export function fetchAvailability({ from, days = 14 } = {}, { signal } = {}) {
   const params = new URLSearchParams()
   if (from) params.set('from', from)
   if (days) params.set('days', String(days))
-  if (vertical) params.set('vertical', vertical)
+  params.set('vertical', 'it')
 
   const query = params.toString()
   return request(`/api/consultations/availability${query ? `?${query}` : ''}`, {
@@ -25,7 +25,7 @@ export function bookConsultation(form, { signal } = {}) {
       company: form.company?.trim() || undefined,
       topic: form.topic?.trim() ?? '',
       notes: form.notes?.trim() || undefined,
-      vertical: form.vertical === 'it' ? 'it' : 'advisory',
+      vertical: 'it',
       startsAt: form.startsAt,
       [HONEYPOT_FIELD]: form[HONEYPOT_FIELD] ?? '',
     },

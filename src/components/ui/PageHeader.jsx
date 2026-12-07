@@ -1,16 +1,13 @@
-import { useIsIT } from '../../context/VerticalContext'
-
 const asset = file => `${import.meta.env.BASE_URL}${file}`
 
 /**
  * Navy title band at the top of every inner page.
- *  - eyebrow defaults to the active vertical's name; pass null to omit it
+ *  - eyebrow defaults to "Information Technology"; pass null to omit it
  *  - `title` is the page name; `accent` is rendered as the gold word
  *  - `image` (filename under public/images/pages/) sits behind a navy wash so
  *    the photo reads as atmosphere and the type stays on-brand and legible
  */
 const PageHeader = ({ eyebrow, title, accent, intro, image }) => {
-  const isIT = useIsIT()
   return (
     <section className="page-header relative overflow-hidden" style={{ background: 'var(--navy)' }}>
       {image && (
@@ -43,7 +40,7 @@ const PageHeader = ({ eyebrow, title, accent, intro, image }) => {
             className="uppercase"
             style={{ fontSize: '13px', letterSpacing: '3px', fontWeight: 600, color: 'var(--gold)', marginBottom: '20px' }}
           >
-            {eyebrow ?? (isIT ? 'Information Technology' : 'Corporate Advisory')}
+            {eyebrow ?? 'Information Technology'}
           </div>
         )}
         <h1

@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { usePost } from '../hooks/useBlog'
-import { useBlogBase } from '../constants/blog'
 import Reveal from '../components/ui/Reveal'
 
 const formatDate = value => {
@@ -93,7 +92,7 @@ function headingStyle(size) {
 
 const BlogPost = () => {
   const { slug } = useParams()
-  const base = useBlogBase()
+  const base = '/blog'
   const { post, status } = usePost(slug)
 
   /* Title and description are set here rather than in a head-manager: this is

@@ -1,17 +1,13 @@
 import { Link } from 'react-router-dom'
-import { useIsIT } from '../../context/VerticalContext'
 import Reveal from './Reveal'
 
-/* Gold call-to-action band shared by every page of both verticals. With no
-   children it renders the vertical's standard message and contact route;
-   pass children (and optionally `to`) to override the message per page. */
+/* Gold call-to-action band shared by every page. With no children it renders
+   the standard message and contact route; pass children (and optionally `to`)
+   to override the message per page. */
 const CTABand = ({ to, children }) => {
-  const isIT = useIsIT()
-  const message = children ?? (isIT ? (
+  const message = children ?? (
     <>Ready to build something <em style={{ fontStyle: 'normal' }}>reliable, secure</em> and future ready?</>
-  ) : (
-    <>Good governance is a growth strategy. <em style={{ fontStyle: 'normal' }}>Let&rsquo;s build yours.</em></>
-  ))
+  )
 
   return (
     <div style={{ background: 'var(--gold)', padding: '36px 5%' }}>

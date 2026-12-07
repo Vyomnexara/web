@@ -1,17 +1,17 @@
 import PageHeader from '../components/ui/PageHeader'
-import About from '../components/sections/About'
+import ITAbout from '../components/it/ITAbout'
 import CTABand from '../components/ui/CTABand'
 
 const AboutPage = () => {
   return (
     <main>
       <PageHeader
-        image="about.jpg"
+        image="it-about.jpg"
         eyebrow={null}
         title="Who We"
         accent="Are"
       />
-      <About />
+      <ITAbout />
       <CTABand />
     </main>
   )

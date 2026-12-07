@@ -1,15 +1,17 @@
-import Hero, { KEYWORDS } from '../components/sections/Hero'
+import ITHero, { KEYWORDS } from '../components/it/ITHero'
 import Ticker from '../components/ui/Ticker'
 import CTABand from '../components/ui/CTABand'
+import { IT_TICKER_ITEMS } from '../constants/it'
 
-/* The rail runs the same 33 words as the hero cloud, in the same order. */
-const RAIL_ITEMS = KEYWORDS.map(k => k.text)
+/* The rail carries the service lines plus every hero keyword — on mobile the
+   keyword cloud is hidden, so the rail is where those terms live. */
+const RAIL_ITEMS = [...new Set([...IT_TICKER_ITEMS, ...KEYWORDS.map(k => k.text)])]
 
 const Home = () => {
   return (
     <main>
       <Ticker items={RAIL_ITEMS} />
-      <Hero />
+      <ITHero />
       <CTABand />
     </main>
   )

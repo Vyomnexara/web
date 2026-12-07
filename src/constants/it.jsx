@@ -1,6 +1,4 @@
-/* Content for the IT Consulting vertical (Vyomnexara Information Technology).
-   Mirrors the shape of ../constants/index.js so the shared section components
-   can render either vertical from context. */
+/* Site content for Vyomnexara Information Technology. */
 
 const ICONS = {
   software: (
@@ -68,19 +66,19 @@ export const IT_COMPANY = {
 };
 
 export const IT_NAV_LINKS = [
-  { label: "Home", href: "/it" },
-  { label: "About", href: "/it/about" },
-  { label: "Services", href: "/it/services" },
-  { label: "Technology", href: "/it/technology" },
-  { label: "Newsroom", href: "/it/blog" },
-  { label: "Industries", href: "/it/industries" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Technology", href: "/technology" },
+  { label: "Newsroom", href: "/blog" },
+  { label: "Industries", href: "/industries" },
 ];
 
 export const IT_HERO = {
   subtitle:
     "Software Development · Web and Applications · Data and IT Consulting",
   intro:
-    "Vyomnexara Information Technology is the technology vertical of the Vyomnexara group, a Bengaluru based firm delivering software development, web and application engineering, database and data solutions and IT consulting to startups, enterprises and growing businesses.",
+    "Vyomnexara Information Technology is a Bengaluru based technology firm delivering software development, web and application engineering, database and data solutions and IT consulting to startups, enterprises and growing businesses.",
   stats: [
     {
       number: "Full Stack",
@@ -107,7 +105,7 @@ export const IT_TICKER_ITEMS = [
 ];
 
 export const IT_ABOUT_PARAGRAPHS = [
-  "Vyomnexara Information Technology is the technology vertical of the Vyomnexara group, a Bengaluru based firm delivering software development, web and application engineering, database and data solutions and IT consulting to startups, enterprises and growing businesses.",
+  "Vyomnexara Information Technology is a Bengaluru based technology firm delivering software development, web and application engineering, database and data solutions and IT consulting to startups, enterprises and growing businesses.",
   "We design, build and maintain software that is practical, secure and scalable. From custom applications and websites to database optimization, dashboards and process automation, we bring engineering discipline and business understanding together under one roof.",
   "Our approach is outcome driven. We combine modern engineering practices, clean architecture and clear communication so that technology stays reliable, delivery stays predictable and management can stay focused on the business.",
 ];
@@ -346,7 +344,7 @@ export const IT_INDUSTRIES = [
   },
 ];
 
-/* Services — each maps to a spread in the corporate profile deck.
+/* Services — each maps to a spread in the company profile deck.
    Struck-through deck items (RPA, CMS/WordPress, Shopify/WooCommerce,
    KPI dashboards, Power BI/Tableau) are omitted. */
 export const IT_SERVICES = [

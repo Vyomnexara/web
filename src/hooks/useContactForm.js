@@ -28,10 +28,8 @@ function validate(form) {
   return errors
 }
 
-export function useContactForm(defaultVertical = 'advisory') {
+export function useContactForm() {
   const [form, setForm] = useState(EMPTY)
-  const [vertical, setVertical] = useState(defaultVertical)
-  const touchedRef = useRef(false)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
   const [feedback, setFeedback] = useState(null)
@@ -45,18 +43,6 @@ export function useContactForm(defaultVertical = 'advisory') {
       mountedRef.current = false
       abortRef.current?.abort()
     }
-  }, [])
-
-  useEffect(() => {
-    if (!touchedRef.current) setVertical(defaultVertical)
-  }, [defaultVertical])
-
-  const chooseVertical = useCallback(next => {
-    touchedRef.current = true
-    setVertical(next)
-    setForm(current =>
-      current.services.length ? { ...current, services: [] } : current,
-    )
   }, [])
 
   const setField = useCallback(
@@ -88,9 +74,7 @@ export function useContactForm(defaultVertical = 'advisory') {
     setErrors({})
     setStatus('idle')
     setFeedback(null)
-    touchedRef.current = false
-    setVertical(defaultVertical)
-  }, [defaultVertical])
+  }, [])
 
   const submit = useCallback(
     async event => {
@@ -116,10 +100,7 @@ export function useContactForm(defaultVertical = 'advisory') {
       setFeedback(null)
 
       try {
-        const result = await submitEnquiry(
-          { ...form, vertical },
-          { signal: controller.signal },
-        )
+        const result = await submitEnquiry(form, { signal: controller.signal })
         if (!mountedRef.current) return
 
         setStatus('success')
@@ -155,7 +136,7 @@ export function useContactForm(defaultVertical = 'advisory') {
         })
       }
     },
-    [form, status, vertical],
+    [form, status],
   )
 
   return {
@@ -163,8 +144,6 @@ export function useContactForm(defaultVertical = 'advisory') {
     errors,
     status,
     feedback,
-    vertical,
-    chooseVertical,
     setField,
     setServices,
     submit,

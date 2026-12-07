@@ -49,7 +49,7 @@ function todayInIST() {
   }).format(new Date())
 }
 
-export function useConsultationBooking(vertical = 'advisory') {
+export function useConsultationBooking() {
   const [days, setDays] = useState([])
   const [from, setFrom] = useState(() => todayInIST())
   const [timezone, setTimezone] = useState('Asia/Kolkata')
@@ -89,7 +89,7 @@ export function useConsultationBooking(vertical = 'advisory') {
       setFrom(start)
       try {
         const data = await fetchAvailability(
-          { from: start, days: DAYS, vertical },
+          { from: start, days: DAYS },
           { signal },
         )
         if (signal?.aborted) return
@@ -102,7 +102,7 @@ export function useConsultationBooking(vertical = 'advisory') {
         if (!signal?.aborted) setLoading(false)
       }
     },
-    [vertical],
+    [],
   )
 
   useEffect(() => {
@@ -237,7 +237,7 @@ export function useConsultationBooking(vertical = 'advisory') {
       setStatus('submitting')
       try {
         const result = await bookConsultation(
-          { ...form, vertical, startsAt: slot.startsAt },
+          { ...form, startsAt: slot.startsAt },
           { signal: controller.signal },
         )
         if (!mounted.current) return
@@ -263,7 +263,7 @@ export function useConsultationBooking(vertical = 'advisory') {
         setConfirmation({ error: err.message })
       }
     },
-    [form, slot, vertical, load, startPayment],
+    [form, slot, load, startPayment],
   )
 
   const reset = useCallback(() => {

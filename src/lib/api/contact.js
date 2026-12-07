@@ -13,7 +13,7 @@ export function submitEnquiry(form, { signal } = {}) {
       company: form.company?.trim() || undefined,
       subject: form.services?.length ? form.services.join(', ') : undefined,
       message: form.message.trim(),
-      vertical: form.vertical === 'it' ? 'it' : 'advisory',
+      vertical: 'it',
       sourcePage: typeof window !== 'undefined' ? window.location.pathname : undefined,
       [HONEYPOT_FIELD]: form[HONEYPOT_FIELD] ?? '',
     },

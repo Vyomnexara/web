@@ -1,7 +1,7 @@
 import { request } from './client.js'
 
 /* Published posts only — drafts live behind the admin API.
-   `vertical` filters to 'advisory' | 'it'; omit it for the combined feed. */
+   `vertical` filters the feed to one practice; omit it for all posts. */
 export function listPosts({ vertical, tag, limit = 12, offset = 0 } = {}, { signal } = {}) {
   const params = new URLSearchParams()
   if (vertical) params.set('vertical', vertical)

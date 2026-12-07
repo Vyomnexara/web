@@ -1,8 +1,8 @@
-import PageHeader from '../../components/ui/PageHeader'
-import ITTechStack from '../../components/it/ITTechStack'
-import CTABand from '../../components/ui/CTABand'
+import PageHeader from '../components/ui/PageHeader'
+import ITTechStack from '../components/it/ITTechStack'
+import CTABand from '../components/ui/CTABand'
 
-const ITTechnologyPage = () => {
+const TechnologyPage = () => {
   return (
     <main>
       <PageHeader
@@ -16,4 +16,4 @@ const ITTechnologyPage = () => {
   )
 }
 
-export default ITTechnologyPage
+export default TechnologyPage

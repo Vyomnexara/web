@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 
-/* Vision / Mission feature cards shared by the About tabs of both verticals.
+/* Vision / Mission feature cards on the About page.
    Items: { heading, text } */
 const VisionMissionGrid = ({ items }) => (
   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>

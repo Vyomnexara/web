@@ -11,7 +11,7 @@ same components render correctly on navy sections (default) and on white
 | `Input`            | single-line text, email, tel…                                  |
 | `Textarea`         | description / message boxes                                    |
 | `MultiSelect`      | "choose one or more" dropdown                                  |
-| `SegmentedControl` | exclusive pill track (e.g. Corporate Advisory / IT)            |
+| `SegmentedControl` | exclusive pill track (e.g. Monthly / Annual)                    |
 | `ChoiceChips`      | exclusive wrapping chips (e.g. time slots)                     |
 | `Calendar`         | month-grid date picker for a rolling window (one month a time) |
 | `FormNotice`       | success / error / info box under a form                        |

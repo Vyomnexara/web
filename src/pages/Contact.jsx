@@ -10,17 +10,14 @@ const TABS = [
   { id: 'contact-details', label: 'Contact', content: <Contact embedded view="details" /> },
 ]
 
-/* One contact page for the whole firm. The page deliberately does not read the
-   vertical: it sits outside /it, so the visitor names the practice through the
-   enquiry form's "Enquiry For" selector rather than the route deciding. */
 const ContactPage = () => (
   <main>
     <PageHeader
-      image="contact.jpg"
+      image="it-contact.jpg"
       eyebrow={null}
       title="Engage"
       accent="Us"
-      intro="Book a consultation or tell us about your requirement — corporate advisory or information technology. We respond within one working day."
+      intro="Book a consultation or tell us about your requirement. We respond within one working day."
     />
     <section className="section form-light" style={{ background: 'var(--white)' }}>
       <div className="section-inner">

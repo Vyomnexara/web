@@ -1,6 +1,7 @@
 import ITHero, { KEYWORDS } from '../components/it/ITHero'
 import Ticker from '../components/ui/Ticker'
 import CTABand from '../components/ui/CTABand'
+import SilenDotLaunchGate from '../components/sections/SilenDotLaunchGate'
 import { IT_TICKER_ITEMS } from '../constants/it'
 
 /* The rail carries the service lines plus every hero keyword — on mobile the
@@ -11,6 +12,7 @@ const Home = () => {
   return (
     <main>
       <Ticker items={RAIL_ITEMS} />
+      <SilenDotLaunchGate />
       <ITHero />
       <CTABand />
     </main>

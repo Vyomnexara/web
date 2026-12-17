@@ -58,16 +58,16 @@
 }
 
 .sdl-logo {
-  --logo-h: clamp(76px, 6.2vw, 96px);
+  --logo-h: clamp(56px, 4.6vw, 71px);
   margin: 0 0 clamp(20px, 2vw, 28px);
   line-height: 0;
 }
 .sdl-logo img {
   display: block;
   max-width: none;
-  height: calc(var(--logo-h) * 560 / 319);
+  height: calc(var(--logo-h) * 560 / 263.4);
   width: auto;
-  margin: calc(var(--logo-h) * -120.5 / 319) calc(var(--logo-h) * -306 / 319) calc(var(--logo-h) * -120.5 / 319) calc(var(--logo-h) * -123 / 319);
+  margin: calc(var(--logo-h) * -148.3 / 263.4);
 }
 
 .sdl-lead {
@@ -116,32 +116,7 @@
 
 .sdl-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 16px 20px;
-}
-
-.sdl-badge {
-  --badge-h: 48px;
-  display: block;
-  height: var(--badge-h);
-  line-height: 0;
-  border-radius: 9px;
-}
-.sdl-badge img {
-  display: block;
-  max-width: none;
-}
-.sdl-badge-play {
-  width: calc(var(--badge-h) * 564 / 168);
-}
-.sdl-badge-play img {
-  height: calc(var(--badge-h) * 250 / 168);
-  margin: calc(var(--badge-h) * -41 / 168);
-}
-.sdl-badge-apple img {
-  height: var(--badge-h);
-  width: auto;
 }
 
 .sdl-site {
@@ -171,7 +146,6 @@
   border-color: var(--sdl-emerald);
 }
 
-.sdl-badge:focus-visible,
 .sdl-site:focus-visible {
   outline: 2px solid var(--sdl-emerald);
   outline-offset: 4px;
@@ -355,19 +329,13 @@
     padding-bottom: 28px;
   }
   .sdl-logo {
-    --logo-h: min(90px, 24vw);
+    --logo-h: min(66px, 16.8vw);
   }
   .sdl-lead {
     font-size: 24px;
   }
   .sdl-points li {
     font-size: 15px;
-  }
-  .sdl-actions {
-    gap: 14px 18px;
-  }
-  .sdl-badge {
-    --badge-h: 46px;
   }
   .sdl-site {
     height: 46px;

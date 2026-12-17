@@ -1,12 +1,8 @@
 import logo from '../../assets/silendot/silendot-logo-card-light.svg'
 import homeScreen from '../../assets/silendot/silendot-home-screen.png'
-import googlePlayBadge from '../../assets/silendot/google-play-badge.png'
-import appStoreBadge from '../../assets/silendot/app-store-badge.svg'
 import './SilenDotLaunch.css'
 
-const SITE = 'https://silendot.com'
-const PLAY_URL = SITE
-const APP_STORE_URL = SITE
+const SITE = 'https://silendot.com/'
 
 const POINTS = [
   {
@@ -121,7 +117,7 @@ const SilenDotLaunch = () => (
     <div className="sdl-inner">
       <div className="sdl-copy">
         <h2 id="sdl-title" className="sdl-logo">
-          <img src={logo} alt="SilenDot. Scan smart, move fast" />
+          <img src={logo} alt="SilenDot. Scan smarter, move faster" />
         </h2>
 
         <p className="sdl-lead">Share your details by code, not out loud.</p>
@@ -136,15 +132,9 @@ const SilenDotLaunch = () => (
         </ul>
 
         <div className="sdl-actions">
-          <a href={PLAY_URL} target="_blank" rel="noreferrer" className="sdl-badge sdl-badge-play">
-            <img src={googlePlayBadge} alt="Get it on Google Play" />
-          </a>
-          <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className="sdl-badge sdl-badge-apple">
-            <img src={appStoreBadge} alt="Download on the App Store" />
-          </a>
           <a href={SITE} target="_blank" rel="noreferrer" className="sdl-site">
             <GlobeIcon />
-            silendot.com
+            Visit SilenDot
           </a>
         </div>
       </div>

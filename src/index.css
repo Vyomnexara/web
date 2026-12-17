@@ -1385,6 +1385,19 @@ blockquote {
   }
 }
 
+.footer-duns {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+.footer-duns iframe {
+  display: block;
+  width: 114px;
+  height: 97px;
+  border: 0;
+  overflow: hidden;
+}
+
 /* Footer social icons ------------------------------------------------- */
 .footer-socials {
   display: flex;

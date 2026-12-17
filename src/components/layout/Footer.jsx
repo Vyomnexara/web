@@ -34,6 +34,17 @@ const Footer = () => {
         </ul>
       </div>
 
+      <div className="footer-duns">
+        <iframe
+          id="Iframe1"
+          title="D-U-N-S Registered seal from Dun &amp; Bradstreet"
+          src="https://dunsregistered.dnb.com/SealAuthentication.aspx?Cid=1"
+          width="114"
+          height="97"
+          loading="lazy"
+        />
+      </div>
+
       <div
         className="flex items-center justify-center flex-wrap"
         style={{ maxWidth: "1200px", margin: "16px auto 0", gap: "16px" }}
